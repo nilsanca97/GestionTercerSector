@@ -1,6 +1,6 @@
 # Backlog · Revisión de la maqueta de Gestión Tercer Sector
 
-Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+Actualizado: 18/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
 
 **Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
 **Estado:** Pendiente · En curso · Hecho · Bloqueado
@@ -18,16 +18,16 @@ Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gesti
 | ID | Tarea | Prioridad | Esfuerzo | Desbloquea | Estado |
 |---|---|---|---|---|---|
 | B0-01 | Cerrar el texto final de «Nuestra visión» (propuesta corta de la revisión) | Alta | S | B3-04 | Pendiente |
-| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años»; «prácticamente un millar de entidades» que usan el programa de socios (tarjeta Gestión de socios y socias, Club Gestión; texto de producción, se deja tal cual hasta confirmar) | Alta | M | B3-06 | Pendiente |
-| B0-03 | Confirmar el catálogo de programas 2027: DigitalizaciONG, CiudadanIA, Sherpas Digitales. InnovACCIÓN: ¿quitar o histórico? Puerto Cero cierra el 31/12/2026 | Alta | S | B3-08, B5-01 | Pendiente |
-| B0-04 | Confirmar el catálogo de servicios: Laboratorio Digital y Asesoría Digital pasan a Servicios con etiqueta «Gratuito»; ¿hay servicio de web y redes? | Alta | S | B3-07, B4-01 | Pendiente |
+| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años»; «prácticamente un millar de entidades» que usan el programa de socios (tarjeta Gestión de socios y socias, Club Gestión; texto de producción, se deja tal cual hasta confirmar) | Alta | M | B3-06 | Bloqueado: cifras y periodo del equipo |
+| B0-03 | Confirmar el catálogo de programas 2027: DigitalizaciONG, CiudadanIA, Sherpas Digitales. InnovACCIÓN: ¿quitar o histórico? Puerto Cero cierra el 31/12/2026 | Alta | S | B3-08, B5-01 | Bloqueado: confirmación del catálogo 2027 y datos de CiudadanIA (equipo) |
+| B0-04 | Confirmar el catálogo de servicios: Laboratorio Digital y Asesoría Digital pasan a Servicios con etiqueta «Gratuito»; ¿hay servicio de web y redes? | Alta | S | B3-07, B4-01 | Bloqueado: confirmación del catálogo y del servicio de web y redes (equipo) |
 | B0-05 | Elegir el texto del botón de cabecera: «Haz tu autodiagnóstico digital» o «¿Cómo de digital es tu entidad?» | Alta | S | B1-08, B3-01 | Pendiente |
 | B0-06 | Definir los tres conceptos de los bloques: Diagnosticar – Implantar – Acompañar (textos y destino del clic) | Alta | S | B3-05 | Pendiente |
 | B0-07 | Elegir el título de la sección de necesidades: «Empieza por lo que te preocupa» o «Cuéntanos qué os quita tiempo» | Media | S | B3-07 | Pendiente |
 | B0-08 | Decidir el contenido de la banda bajo el hero (aviso vivo: carta de servicios, convocatoria, adviento) | Media | S | B3-03 | Pendiente |
 | B0-09 | Decidir dónde va «Cómo trabajamos»: botón en filtros de Servicios o sección en Conócenos | Media | S | B5-06 | Pendiente |
 | B0-10 | Confirmar el número de clústeres de recursos (¿18 o 9?) y la ubicación de «Programas del club» | Baja | S | B5-09 | Pendiente |
-| B0-11 | Recopilar entidades de referencia por servicio (apartado «Experiencia» de la plantilla) | Media | M | B4-01 | Pendiente |
+| B0-11 | Recopilar entidades de referencia por servicio (apartado «Experiencia» de la plantilla) | Media | M | B4-01 | Bloqueado: entidades con permiso para ser nombradas (equipo) |
 
 ## Bloque 1 · Sistema de diseño y comportamiento global
 
