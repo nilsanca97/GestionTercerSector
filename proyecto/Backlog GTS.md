@@ -1,0 +1,117 @@
+# Backlog · Revisión de la maqueta de Gestión Tercer Sector
+
+Actualizado: 18/12/2026 · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+
+**Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
+**Estado:** Pendiente · En curso · Hecho · Bloqueado
+
+## Orden de ejecución
+1. **Bloque 0** (decisiones) arranca ya y en paralelo; no es código.
+2. **Bloque 2** (quick wins) se puede hacer en cualquier momento.
+3. **Bloque 1** (sistema de diseño) antes que 3, 4 y 5.
+4. **Bloques 3 → 4 → 5**, en ese orden.
+
+---
+
+## Bloque 0 · Decisiones de contenido (equipo, no código)
+
+| ID | Tarea | Prioridad | Esfuerzo | Desbloquea | Estado |
+|---|---|---|---|---|---|
+| B0-01 | Cerrar el texto final de «Nuestra visión» (propuesta corta de la revisión) | Alta | S | B3-04 | Pendiente |
+| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años» | Alta | M | B3-06 | Pendiente |
+| B0-03 | Confirmar el catálogo de programas 2027: DigitalizaciONG, CiudadanIA, Sherpas Digitales. InnovACCIÓN: ¿quitar o histórico? Puerto Cero cierra el 31/12/2026 | Alta | S | B3-08, B5-01 | Pendiente |
+| B0-04 | Confirmar el catálogo de servicios: Laboratorio Digital y Asesoría Digital pasan a Servicios con etiqueta «Gratuito»; ¿hay servicio de web y redes? | Alta | S | B3-07, B4-01 | Pendiente |
+| B0-05 | Elegir el texto del botón de cabecera: «Haz tu autodiagnóstico digital» o «¿Cómo de digital es tu entidad?» | Alta | S | B1-08, B3-01 | Pendiente |
+| B0-06 | Definir los tres conceptos de los bloques: Diagnosticar – Implantar – Acompañar (textos y destino del clic) | Alta | S | B3-05 | Pendiente |
+| B0-07 | Elegir el título de la sección de necesidades: «Empieza por lo que te preocupa» o «Cuéntanos qué os quita tiempo» | Media | S | B3-07 | Pendiente |
+| B0-08 | Decidir el contenido de la banda bajo el hero (aviso vivo: carta de servicios, convocatoria, adviento) | Media | S | B3-03 | Pendiente |
+| B0-09 | Decidir dónde va «Cómo trabajamos»: botón en filtros de Servicios o sección en Conócenos | Media | S | B5-06 | Pendiente |
+| B0-10 | Confirmar el número de clústeres de recursos (¿18 o 9?) y la ubicación de «Programas del club» | Baja | S | B5-09 | Pendiente |
+| B0-11 | Recopilar entidades de referencia por servicio (apartado «Experiencia» de la plantilla) | Media | M | B4-01 | Pendiente |
+
+## Bloque 1 · Sistema de diseño y comportamiento global
+
+| ID | Tarea | Páginas | Prioridad | Esfuerzo | Depende de | Estado |
+|---|---|---|---|---|---|---|
+| B1-01 | Inventario de componentes: listar las variantes actuales de botones, tarjetas, hovers, bandas y etiquetas | Todas | Alta | M | — | Pendiente |
+| B1-02 | Unificar botones (p. ej. «Ver los servicios» en Home y «Más miembros del equipo» en Conócenos; botones de Recursos y la app de registro horario) | Todas | Alta | M | B1-01 | Pendiente |
+| B1-03 | Unificar el hover de tarjetas: un solo comportamiento (con o sin imagen) en Home, Servicios, Programas y Recursos | Todas | Alta | M | B1-01 | Pendiente |
+| B1-04 | Banda de datos única: mismo componente y misma posición en todas las páginas interiores (hoy varía o falta en Programas y Contacta) | Interiores | Media | M | B1-01 | Pendiente |
+| B1-05 | Submenús de Servicios y Programas con el mismo aspecto | Cabecera | Alta | S | — | Pendiente |
+| B1-06 | Navegación en móvil durante el scroll: comportamiento de la navbar principal y las secundarias, botón «volver arriba» | Todas | Alta | M | — | Pendiente |
+| B1-07 | Modo claro/oscuro según las preferencias del dispositivo (`prefers-color-scheme`) | Todas | Media | S | — | Pendiente |
+| B1-08 | Botón de cabecera: sustituir «Pide presupuesto» por el autodiagnóstico en todas las páginas | Cabecera | Alta | S | B0-05 | Pendiente |
+| B1-09 | Componente de etiqueta de estado («Gratuito», «Inscripciones abiertas», «2027») | Común | Media | S | B1-01 | Pendiente |
+| B1-10 | Contenido que solo aparece con hover → visible o en acordeón al tocar en móvil (patrón común) | Común | Alta | S | — | Pendiente |
+| B1-11 | Valorar sacar la cabecera y el pie a un único archivo incluido (hoy están copiados en unos 30 HTML) | Todas | Media | M | — | Pendiente |
+
+## Bloque 2 · Quick wins
+
+| ID | Tarea | Páginas | Prioridad | Esfuerzo | Estado |
+|---|---|---|---|---|---|
+| B2-01 | «fácil la»: asegurar el espacio entre líneas del titular del hero (aparece «fácilla» al extraer el texto) | index | Alta | S | Pendiente |
+| B2-02 | «Ver los 13 servicios» → «Ver todos los servicios» | index | Alta | S | Pendiente |
+| B2-03 | Texto cortado de Sherpas Digitales («Retos concretos, de 1…») | Programas | Alta | S | Pendiente |
+| B2-04 | Enlace 404 en «Accede desde la nube» | Recursos | Alta | S | Pendiente |
+| B2-05 | Revisar los enlaces de «Acceso a 8 programas»; corregir los que no funcionan | Club Gestión | Alta | S | Pendiente |
+| B2-06 | «Descargar aplicaciones»: enlazar directo a las descargas, sin paso intermedio | Club Gestión | Media | S | Pendiente |
+| B2-07 | Botones de secciones internas duplicados en Conócenos | Conócenos | Media | S | Pendiente |
+| B2-08 | Pie de foto: «para entidades del tercer sector y la economía social» en lugar de «sin ánimo de lucro» | index | Media | S | Pendiente |
+| B2-09 | Añadir Club Gestión a la botonera de Recursos (hoy solo se enlaza en el pie) | Recursos | Media | S | Pendiente |
+
+## Bloque 3 · Home
+
+| ID | Tarea | Prioridad | Esfuerzo | Depende de | Estado |
+|---|---|---|---|---|---|
+| B3-01 | Botones del hero: autodiagnóstico (o «Cuéntanos qué necesitas») + «Ver servicios» | Alta | S | B0-05 | Pendiente |
+| B3-02 | Reorientar la Home a «en qué ayudamos / qué problema resolvemos»; quitar lo duplicado con Conócenos y llevar al usuario hacia autodiagnóstico o contacto | Alta | L | B0-01, B0-06 | Pendiente |
+| B3-03 | Banda bajo el hero como aviso vivo (componente editable) | Media | M | B0-08 | Pendiente |
+| B3-04 | Nuevo texto de «Nuestra visión», ajustando la longitud al efecto de aparición progresiva | Alta | S | B0-01 | Pendiente |
+| B3-05 | Bloques Diagnosticar – Implantar – Acompañar: textos nuevos, clicables, uno resaltado o con hover | Alta | M | B0-06, B1-03 | Pendiente |
+| B3-06 | Contador con las cifras reales y su periodo | Alta | S | B0-02 | Pendiente |
+| B3-07 | Sección de necesidades: nuevo título; seis barras en infinitivo, en el orden de los tres bloques y enlazadas a su servicio o área | Alta | M | B0-04, B0-07 | Pendiente |
+| B3-08 | Programas 2027 en la Home: añadir CiudadanIA, retirar InnovACCIÓN, sacar Laboratorio y Asesoría | Alta | S | B0-03, B0-04 | Pendiente |
+| B3-09 | Mover la sección de sedes de la Home a Conócenos | Media | S | — | Pendiente |
+
+## Bloque 4 · Plantillas de ficha
+
+| ID | Tarea | Prioridad | Esfuerzo | Depende de | Estado |
+|---|---|---|---|---|---|
+| B4-01 | Plantilla única de servicio con 8 secciones: Necesidad, Destinatarios, Beneficios, Alcance, Entregables, Condiciones, Experiencia, Siguiente paso | Alta | M | B1 | Pendiente |
+| B4-02 | Unificar la posición y el estilo del bloque «Área / respuesta en un día laborable» (hoy arriba o abajo, con o sin borde) | Alta | S | B4-01 | Pendiente |
+| B4-03 | Pasar las fichas de servicio existentes a la plantilla (13 páginas `servicio-*.html`) | Alta | L | B4-01, B0-04 | Pendiente |
+| B4-04 | Plantilla única de programa, con etiqueta de estado | Media | M | B4-01, B1-09 | Pendiente |
+| B4-05 | Ficha de cada programa activo, incluida la nueva de CiudadanIA | Media | M | B4-04, B0-03 | Pendiente |
+
+## Bloque 5 · Conócenos, Programas, Servicios, Recursos y Club Gestión
+
+| ID | Tarea | Página | Prioridad | Esfuerzo | Depende de | Estado |
+|---|---|---|---|---|---|---|
+| B5-01 | Índice de Programas: catálogo 2027 y llevar Jornada Pixel e Informe a Recursos | Programas | Alta | M | B0-03 | Pendiente |
+| B5-02 | «Quién sostiene lo social»: cuadrar la introducción con las tarjetas (asociaciones), añadir economía social, acordeón en móvil, enlazar Administraciones con Asesorías municipales | Conócenos | Media | M | B1-10 | Pendiente |
+| B5-03 | Concretar a qué necesidades respondemos para economía social y tercer sector | Conócenos | Media | S | — | Pendiente |
+| B5-04 | Direcciones: enlace a mapa en cada sede; comprobar que «Abierto ahora» respeta el horario del viernes | Conócenos / Contacta | Media | S | B3-09 | Pendiente |
+| B5-05 | Integrar las sedes que llegan desde la Home | Conócenos | Media | S | B3-09 | Pendiente |
+| B5-06 | «Cómo trabajamos»: botón en los filtros de Servicios o sección en Conócenos | Servicios | Media | S | B0-09 | Pendiente |
+| B5-07 | Recursos: valorar quitar la primera sección (duplica la botonera) | Recursos | Media | S | — | Pendiente |
+| B5-08 | Recursos: hover de imágenes del blog con el patrón común | Recursos | Baja | S | B1-03 | Pendiente |
+| B5-09 | Recursos: corregir el número de clústeres; mover «Programas del club» a Club Gestión | Recursos | Baja | S | B0-10 | Pendiente |
+| B5-10 | Club Gestión: aplicar el sistema de diseño (botones, tarjetas, banda) | Club Gestión | Media | M | B1 | Pendiente |
+
+## Fase 2 · Migración a WordPress (no empezar todavía)
+
+| ID | Tarea | Estado |
+|---|---|---|
+| WP-01 | Auditar el clon: tema, constructor, plugins y versión | Pendiente |
+| WP-02 | Definir el modelo de contenido: tipos «Servicio» y «Programa» con los campos de las plantillas B4 | Pendiente |
+| WP-03 | Pasar los componentes del sistema de diseño a bloques o patrones | Pendiente |
+| WP-04 | Plan de migración de contenidos y redirecciones desde las URL actuales | Pendiente |
+
+---
+
+## Registro de decisiones
+
+| Fecha | Decisión | Afecta a |
+|---|---|---|
+| 18/12/2026 | Se trabaja por bloques con este backlog como fuente de verdad; una conversación por bloque | Todo |
+| 18/12/2026 | La llamada principal pasa a ser el autodiagnóstico; el presupuesto solo dentro de cada servicio | B1-08, B3-01 |
