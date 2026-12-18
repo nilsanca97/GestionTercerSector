@@ -18,7 +18,7 @@ Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gesti
 | ID | Tarea | Prioridad | Esfuerzo | Desbloquea | Estado |
 |---|---|---|---|---|---|
 | B0-01 | Cerrar el texto final de «Nuestra visión» (propuesta corta de la revisión) | Alta | S | B3-04 | Pendiente |
-| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años» | Alta | M | B3-06 | Pendiente |
+| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años»; «prácticamente un millar de entidades» que usan el programa de socios (tarjeta Gestión de socios y socias, Club Gestión; texto de producción, se deja tal cual hasta confirmar) | Alta | M | B3-06 | Pendiente |
 | B0-03 | Confirmar el catálogo de programas 2027: DigitalizaciONG, CiudadanIA, Sherpas Digitales. InnovACCIÓN: ¿quitar o histórico? Puerto Cero cierra el 31/12/2026 | Alta | S | B3-08, B5-01 | Pendiente |
 | B0-04 | Confirmar el catálogo de servicios: Laboratorio Digital y Asesoría Digital pasan a Servicios con etiqueta «Gratuito»; ¿hay servicio de web y redes? | Alta | S | B3-07, B4-01 | Pendiente |
 | B0-05 | Elegir el texto del botón de cabecera: «Haz tu autodiagnóstico digital» o «¿Cómo de digital es tu entidad?» | Alta | S | B1-08, B3-01 | Pendiente |
