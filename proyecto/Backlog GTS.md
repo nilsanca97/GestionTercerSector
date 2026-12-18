@@ -58,6 +58,7 @@ Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gesti
 | B2-07 | Botones de secciones internas duplicados en Conócenos | Conócenos | Media | S | Hecho |
 | B2-08 | Pie de foto: «para entidades del tercer sector y la economía social» en lugar de «sin ánimo de lucro» | index | Media | S | Hecho |
 | B2-09 | Añadir Club Gestión a la botonera de Recursos (hoy solo se enlaza en el pie) | Recursos | Media | S | Hecho |
+| B2-10 | Unificar el público en los textos: «sin ánimo de lucro» / «no lucrativas» → «entidades del tercer sector y la economía social» (unas 25 apariciones en 16 páginas: fichas de servicio y programa, Conócenos, Recursos, Club Gestión). Revisar antes los casos en que «sin ánimo de lucro» sea un requisito legal (Kit Digital, seguros) | Varias | Media | S | Pendiente |
 
 ## Bloque 3 · Home
 
