@@ -1,6 +1,6 @@
 # Backlog · Revisión de la maqueta de Gestión Tercer Sector
 
-Actualizado: 18/12/2026 · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
 
 **Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
 **Estado:** Pendiente · En curso · Hecho · Bloqueado
@@ -49,15 +49,15 @@ Actualizado: 18/12/2026 · Fuente: «Revisión de la maqueta de Gestión Tercer 
 
 | ID | Tarea | Páginas | Prioridad | Esfuerzo | Estado |
 |---|---|---|---|---|---|
-| B2-01 | «fácil la»: asegurar el espacio entre líneas del titular del hero (aparece «fácilla» al extraer el texto) | index | Alta | S | Pendiente |
-| B2-02 | «Ver los 13 servicios» → «Ver todos los servicios» | index | Alta | S | Pendiente |
-| B2-03 | Texto cortado de Sherpas Digitales («Retos concretos, de 1…») | Programas | Alta | S | Pendiente |
-| B2-04 | Enlace 404 en «Accede desde la nube» | Recursos | Alta | S | Pendiente |
-| B2-05 | Revisar los enlaces de «Acceso a 8 programas»; corregir los que no funcionan | Club Gestión | Alta | S | Pendiente |
-| B2-06 | «Descargar aplicaciones»: enlazar directo a las descargas, sin paso intermedio | Club Gestión | Media | S | Pendiente |
-| B2-07 | Botones de secciones internas duplicados en Conócenos | Conócenos | Media | S | Pendiente |
-| B2-08 | Pie de foto: «para entidades del tercer sector y la economía social» en lugar de «sin ánimo de lucro» | index | Media | S | Pendiente |
-| B2-09 | Añadir Club Gestión a la botonera de Recursos (hoy solo se enlaza en el pie) | Recursos | Media | S | Pendiente |
+| B2-01 | «fácil la»: asegurar el espacio entre líneas del titular del hero (aparece «fácilla» al extraer el texto) | index | Alta | S | Hecho |
+| B2-02 | «Ver los 13 servicios» → «Ver todos los servicios» | index | Alta | S | Hecho |
+| B2-03 | Texto cortado de Sherpas Digitales («Retos concretos, de 1…») | Programas | Alta | S | Hecho |
+| B2-04 | Enlace 404 en «Accede desde la nube» | Recursos | Alta | S | Hecho |
+| B2-05 | Revisar los enlaces de «Acceso a 8 programas»; corregir los que no funcionan | Club Gestión | Alta | S | Hecho |
+| B2-06 | «Descargar aplicaciones»: enlazar directo a las descargas, sin paso intermedio | Club Gestión | Media | S | Hecho |
+| B2-07 | Botones de secciones internas duplicados en Conócenos | Conócenos | Media | S | Hecho |
+| B2-08 | Pie de foto: «para entidades del tercer sector y la economía social» en lugar de «sin ánimo de lucro» | index | Media | S | Hecho |
+| B2-09 | Añadir Club Gestión a la botonera de Recursos (hoy solo se enlaza en el pie) | Recursos | Media | S | Hecho |
 
 ## Bloque 3 · Home
 
@@ -115,3 +115,7 @@ Actualizado: 18/12/2026 · Fuente: «Revisión de la maqueta de Gestión Tercer 
 |---|---|---|
 | 18/12/2026 | Se trabaja por bloques con este backlog como fuente de verdad; una conversación por bloque | Todo |
 | 18/12/2026 | La llamada principal pasa a ser el autodiagnóstico; el presupuesto solo dentro de cada servicio | B1-08, B3-01 |
+| 18/12/2026 | Los 8 programas del Club Gestión enlazan a su descarga en la biblioteca compartida de SuportTercerSector-EXT; los «Pruébalo (demo)» apuntaban a un OneDrive personal archivado y se retiran | B2-05 |
+| 18/12/2026 | «Descargar aplicaciones» y «Trabaja en la nube» enlazan a las páginas de producción (descargar-software-gts y formulario-acceso-nube) hasta que existan en la nueva web | B2-04, B2-06, WP-04 |
+| 18/12/2026 | Conócenos usa solo la barra de recorrido (.secnav), como Recursos y Contacta; se quitan los botones del hero | B2-07, B1-01 |
+| 18/12/2026 | Los titulares con varias líneas llevan un espacio entre líneas en el HTML, para que el texto extraído no junte palabras | B2-01 |
