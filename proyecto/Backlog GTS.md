@@ -117,5 +117,5 @@ Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gesti
 | 18/12/2026 | La llamada principal pasa a ser el autodiagnóstico; el presupuesto solo dentro de cada servicio | B1-08, B3-01 |
 | 18/12/2026 | Los 8 programas del Club Gestión enlazan a su descarga en la biblioteca compartida de SuportTercerSector-EXT; los «Pruébalo (demo)» apuntaban a un OneDrive personal archivado y se retiran | B2-05 |
 | 18/12/2026 | «Descargar aplicaciones» y «Trabaja en la nube» enlazan a las páginas de producción (descargar-software-gts y formulario-acceso-nube) hasta que existan en la nueva web | B2-04, B2-06, WP-04 |
-| 18/12/2026 | Conócenos usa solo la barra de recorrido (.secnav), como Recursos y Contacta; se quitan los botones del hero | B2-07, B1-01 |
+| 18/12/2026 | Conócenos, Recursos y Contacta llevan los accesos a sus secciones como botones en el hero; al bajar, los sustituye la barra fija .secnav (estilo común en base.css) | B2-07, B1-01 |
 | 18/12/2026 | Los titulares con varias líneas llevan un espacio entre líneas en el HTML, para que el texto extraído no junte palabras | B2-01 |
