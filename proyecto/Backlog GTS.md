@@ -26,7 +26,7 @@ Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gesti
 | B0-07 | Elegir el título de la sección de necesidades: «Empieza por lo que te preocupa» o «Cuéntanos qué os quita tiempo» | Media | S | B3-07 | Hecho |
 | B0-08 | Decidir el contenido de la banda bajo el hero (aviso vivo: carta de servicios, convocatoria, adviento) | Media | S | B3-03 | Hecho |
 | B0-09 | Decidir dónde va «Cómo trabajamos»: botón en filtros de Servicios o sección en Conócenos | Media | S | B5-06 | Hecho |
-| B0-10 | Confirmar el número de clústeres de recursos (¿18 o 9?) y la ubicación de «Programas del club» | Baja | S | B5-09 | Pendiente |
+| B0-10 | Confirmar el número de clústeres de recursos (¿18 o 9?) y la ubicación de «Programas del club» | Baja | S | B5-09 | Hecho |
 | B0-11 | Recopilar entidades de referencia por servicio (apartado «Experiencia» de la plantilla) | Media | M | B4-01 | Bloqueado: entidades con permiso para ser nombradas (equipo) |
 
 ## Bloque 1 · Sistema de diseño y comportamiento global
@@ -126,3 +126,4 @@ Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gesti
 | 21/12/2026 | Título de la sección de necesidades: «Empieza por lo que te preocupa.» Seis barras en infinitivo y en el orden de los bloques: equipos, red y correo → Soporte informático; transformación digital → Transformación digital; web y redes → [PENDIENTE: B0-04]; laboral, jurídico y económico → Gestión de la entidad; ayudas → Kit Digital / Kit Consulting; formar al equipo → Formación | B0-07, B3-07 |
 | 21/12/2026 | Banda bajo el hero = componente «Aviso»: texto, enlace y fecha de fin; pasada la fecha, la banda se oculta sola (en WordPress, un formulario de tres campos). Primer aviso: la carta de servicios 2027 si el equipo la envía (prevista el 22/12/2026); si no, la convocatoria de Sherpas Digitales [PENDIENTE: fecha y enlace] | B0-08, B3-03 |
 | 21/12/2026 | «Cómo trabajamos» se queda en Servicios; se añade un botón «Cómo trabajamos» a la botonera de filtros que baja a la sección. En las fichas de servicio lo sustituye el apartado «Siguiente paso» de la plantilla (B4-01). En WordPress, un único patrón reutilizable | B0-09, B5-06, B4-01 |
+| 21/12/2026 | Clústeres de recursos: son 18 (comprobado en el mapa del sitio de producción; la maqueta enlaza 9). Se muestran los 18 en una lista compacta agrupada por programa (en WordPress, el listado de un tipo de contenido). «Programas del club» (descargas, nube, app de registro horario) pasa a Club Gestión y Recursos deja una tarjeta enlace | B0-10, B5-09 |
