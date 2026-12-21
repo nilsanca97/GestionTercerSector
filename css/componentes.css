@@ -66,6 +66,7 @@ a.card:hover{color:inherit;border-color:var(--magsolid,#CE0BA5)}
 :is(.pgc,.rail .pc) .etq:not(.etq-gratis,.etq-abierto){background:rgba(13,10,13,.62);color:#fff;box-shadow:none;opacity:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .row-l:hover .etq:not(.etq-gratis){background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
 .row-l h3 .etq,.h1 .etq{margin-left:10px}
+@media (max-width:620px){.row-l h3 .etq{display:flex;width:fit-content;margin:8px 0 0}}
 .etq-sup{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 clamp(10px,1.8vh,16px)}
 .pgc-b .etq-sup{margin-bottom:10px}
 .rail .pc .etq{position:absolute;z-index:1;margin:14px}

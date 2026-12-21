@@ -97,3 +97,7 @@ html[data-paleta="lima"] :is(.sec.white,.hm-need,.hm-sedes,.sec.fx-l,.pg-light,#
 html[data-paleta="lima"] .home #entidades::before{background:radial-gradient(32% 38% at 22% 28%,rgba(201,236,52,.55),rgba(201,236,52,0) 70%),radial-gradient(28% 32% at 80% 72%,rgba(120,150,10,.22),rgba(120,150,10,0) 70%),radial-gradient(18% 22% at 70% 18%,rgba(163,7,124,.10),rgba(163,7,124,0) 70%) !important}
 html[data-paleta="lima"] .home .nl{background:radial-gradient(60% 80% at 85% 15%,rgba(201,236,52,.45),rgba(201,236,52,0) 70%),radial-gradient(45% 60% at 8% 100%,rgba(163,7,124,.08),rgba(163,7,124,0) 70%),#F4F7E6 !important}
 html[data-paleta="lima"] .home #entidades .orbit .core{box-shadow:0 0 0 18px rgba(201,236,52,.18),0 0 90px 30px rgba(201,236,52,.28) !important}
+
+/* Tarjeta de entrada de los desplegables (Servicios y Programas): en Bosque y Verde marca el generador la pasa a lima y el texto blanco no se leía (2026-12-21) */
+html:is([data-paleta="bosque"],[data-paleta="verde"]) .sv-a :is(.sv-eb,.sv-t,.sv-n,.sv-n b,.sv-all){color:#16281C}
+html:is([data-paleta="bosque"],[data-paleta="verde"]) .sv-a .sv-t em{color:#16281C;opacity:.7}
