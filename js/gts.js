@@ -794,3 +794,21 @@
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) { cierra(false); } });
   pon(root.getAttribute('data-paleta') || 'gts', false);
 })();
+
+/* Botón «Volver arriba» (B1-06, 2026-12-21): está en el pie (parciales/pie.html) y enlaza a «#» (sin JS también sube); aparece pasada pantalla y media de scroll */
+(function () {
+  'use strict';
+  var b = document.querySelector('.subir');
+  if (!b) { return; }
+  var onS = function () { b.classList.toggle('on', (window.scrollY || 0) > window.innerHeight * 1.5); };
+  onS();
+  window.addEventListener('scroll', onS, { passive: true });
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: quiet ? 'auto' : 'smooth' });
+    var skip = document.querySelector('.skip');
+    // Con teclado, el foco vuelve al principio de la página (el enlace «Saltar al contenido»)
+    if (skip && e.detail === 0) { skip.focus({ preventScroll: true }); }
+  });
+})();
