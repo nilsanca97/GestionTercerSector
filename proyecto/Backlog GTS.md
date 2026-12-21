@@ -1,6 +1,6 @@
 # Backlog · Revisión de la maqueta de Gestión Tercer Sector
 
-Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
 
 **Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
 **Estado:** Pendiente · En curso · Hecho · Bloqueado
@@ -17,17 +17,17 @@ Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gesti
 
 | ID | Tarea | Prioridad | Esfuerzo | Desbloquea | Estado |
 |---|---|---|---|---|---|
-| B0-01 | Cerrar el texto final de «Nuestra visión» (propuesta corta de la revisión) | Alta | S | B3-04 | Pendiente |
-| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años»; «prácticamente un millar de entidades» que usan el programa de socios (tarjeta Gestión de socios y socias, Club Gestión; texto de producción, se deja tal cual hasta confirmar) | Alta | M | B3-06 | Pendiente |
-| B0-03 | Confirmar el catálogo de programas 2027: DigitalizaciONG, CiudadanIA, Sherpas Digitales. InnovACCIÓN: ¿quitar o histórico? Puerto Cero cierra el 31/12/2026 | Alta | S | B3-08, B5-01 | Pendiente |
-| B0-04 | Confirmar el catálogo de servicios: Laboratorio Digital y Asesoría Digital pasan a Servicios con etiqueta «Gratuito»; ¿hay servicio de web y redes? | Alta | S | B3-07, B4-01 | Pendiente |
-| B0-05 | Elegir el texto del botón de cabecera: «Haz tu autodiagnóstico digital» o «¿Cómo de digital es tu entidad?» | Alta | S | B1-08, B3-01 | Pendiente |
-| B0-06 | Definir los tres conceptos de los bloques: Diagnosticar – Implantar – Acompañar (textos y destino del clic) | Alta | S | B3-05 | Pendiente |
-| B0-07 | Elegir el título de la sección de necesidades: «Empieza por lo que te preocupa» o «Cuéntanos qué os quita tiempo» | Media | S | B3-07 | Pendiente |
-| B0-08 | Decidir el contenido de la banda bajo el hero (aviso vivo: carta de servicios, convocatoria, adviento) | Media | S | B3-03 | Pendiente |
-| B0-09 | Decidir dónde va «Cómo trabajamos»: botón en filtros de Servicios o sección en Conócenos | Media | S | B5-06 | Pendiente |
-| B0-10 | Confirmar el número de clústeres de recursos (¿18 o 9?) y la ubicación de «Programas del club» | Baja | S | B5-09 | Pendiente |
-| B0-11 | Recopilar entidades de referencia por servicio (apartado «Experiencia» de la plantilla) | Media | M | B4-01 | Pendiente |
+| B0-01 | Cerrar el texto final de «Nuestra visión» (propuesta corta de la revisión) | Alta | S | B3-04 | Hecho |
+| B0-02 | Definir las cifras reales del contador, con periodo: entidades acompañadas, profesionales formados, autodiagnósticos, voluntariado/retos Sherpas, Kit Digital tramitados, «30+ años»; «prácticamente un millar de entidades» que usan el programa de socios (tarjeta Gestión de socios y socias, Club Gestión; texto de producción, se deja tal cual hasta confirmar) | Alta | M | B3-06 | Bloqueado: valor real de las tres cifras de 2026 (equipo); qué cifras salen, ya decidido |
+| B0-03 | Confirmar el catálogo de programas 2027: DigitalizaciONG, CiudadanIA, Sherpas Digitales. InnovACCIÓN: ¿quitar o histórico? Puerto Cero cierra el 31/12/2026 | Alta | S | B3-08, B5-01 | Bloqueado: datos de CiudadanIA (descripción, destinatarios, fechas, inscripción, enlace) del equipo; catálogo 2027, ya confirmado |
+| B0-04 | Confirmar el catálogo de servicios: Laboratorio Digital y Asesoría Digital pasan a Servicios con etiqueta «Gratuito»; ¿hay servicio de web y redes? | Alta | S | B3-07, B4-01 | Bloqueado: catálogo de servicios 2027 del equipo (contrastar con los 13 actuales) y si existe servicio de web y redes |
+| B0-05 | Elegir el texto del botón de cabecera: «Haz tu autodiagnóstico digital» o «¿Cómo de digital es tu entidad?» | Alta | S | B1-08, B3-01 | Hecho |
+| B0-06 | Definir los tres conceptos de los bloques: Diagnosticar – Implantar – Acompañar (textos y destino del clic) | Alta | S | B3-05 | Hecho |
+| B0-07 | Elegir el título de la sección de necesidades: «Empieza por lo que te preocupa» o «Cuéntanos qué os quita tiempo» | Media | S | B3-07 | Hecho |
+| B0-08 | Decidir el contenido de la banda bajo el hero (aviso vivo: carta de servicios, convocatoria, adviento) | Media | S | B3-03 | Hecho |
+| B0-09 | Decidir dónde va «Cómo trabajamos»: botón en filtros de Servicios o sección en Conócenos | Media | S | B5-06 | Hecho |
+| B0-10 | Confirmar el número de clústeres de recursos (¿18 o 9?) y la ubicación de «Programas del club» | Baja | S | B5-09 | Hecho |
+| B0-11 | Recopilar entidades de referencia por servicio (apartado «Experiencia» de la plantilla) | Media | M | B4-01 | Bloqueado: entidades con permiso para ser nombradas (equipo) |
 
 ## Bloque 1 · Sistema de diseño y comportamiento global
 
@@ -120,3 +120,13 @@ Actualizado: 18/12/2026 (bloque 2) · Fuente: «Revisión de la maqueta de Gesti
 | 18/12/2026 | «Descargar aplicaciones» y «Trabaja en la nube» enlazan a las páginas de producción (descargar-software-gts y formulario-acceso-nube) hasta que existan en la nueva web | B2-04, B2-06, WP-04 |
 | 18/12/2026 | Conócenos, Recursos y Contacta llevan los accesos a sus secciones como botones en el hero; al bajar, los sustituye la barra fija .secnav (estilo común en base.css) | B2-07, B1-01 |
 | 18/12/2026 | Los titulares con varias líneas llevan un espacio entre líneas en el HTML, para que el texto extraído no junte palabras | B2-01 |
+| 21/12/2026 | «Nuestra visión» (Home): «Somos tercer sector trabajando para el tercer sector. Sabemos lo que cuesta mantener los equipos y el correo, tener la web y las redes al día, cuadrar una nómina o justificar una subvención con un equipo pequeño. Por eso cuidamos de vuestra infraestructura digital y administrativa, para que vuestro tiempo vuelva a las personas.» Conócenos abre con la misma primera frase | B0-01, B3-04, B3-02 |
+| 21/12/2026 | Botón de cabecera: «Haz tu autodiagnóstico». «¿Cómo de digital es tu entidad?» se usa como titular de la ficha del autodiagnóstico o del bloque «Diagnosticar». Hero: «Haz tu autodiagnóstico» + «Ver servicios»; «Cuéntanos qué necesitas» como llamada de contacto al final de la Home | B0-05, B1-08, B3-01 |
+| 21/12/2026 | Bloques de la Home: 01 Diagnosticar «Vemos dónde está vuestra entidad y por dónde empezar: autodiagnóstico digital gratuito y una primera conversación sin compromiso.» → ficha del autodiagnóstico; 02 Implantar «Ponemos en marcha lo que hace falta: equipos y correo, web, gestión laboral, jurídica y económica, y ayudas como el Kit Digital.» → Servicios; 03 Acompañar «Seguimos a vuestro lado: soporte cuando algo falla, formación para el equipo y personas de referencia que conocen el sector.» → Contacta. Diagnosticar va resaltado; los otros dos usan el hover común de tarjeta (B1-03) y en móvil muestran la flecha de enlace sin depender del hover | B0-06, B3-05 |
+| 21/12/2026 | Título de la sección de necesidades: «Empieza por lo que te preocupa.» Seis barras en infinitivo y en el orden de los bloques: equipos, red y correo → Soporte informático; transformación digital → Transformación digital; web y redes → [PENDIENTE: B0-04]; laboral, jurídico y económico → Gestión de la entidad; ayudas → Kit Digital / Kit Consulting; formar al equipo → Formación | B0-07, B3-07 |
+| 21/12/2026 | Banda bajo el hero = componente «Aviso»: texto, enlace y fecha de fin; pasada la fecha, la banda se oculta sola (en WordPress, un formulario de tres campos). Primer aviso: la carta de servicios 2027 si el equipo la envía (prevista el 22/12/2026); si no, la convocatoria de Sherpas Digitales [PENDIENTE: fecha y enlace] | B0-08, B3-03 |
+| 21/12/2026 | «Cómo trabajamos» se queda en Servicios; se añade un botón «Cómo trabajamos» a la botonera de filtros que baja a la sección. En las fichas de servicio lo sustituye el apartado «Siguiente paso» de la plantilla (B4-01). En WordPress, un único patrón reutilizable | B0-09, B5-06, B4-01 |
+| 21/12/2026 | Clústeres de recursos: son 18 (comprobado en el mapa del sitio de producción; la maqueta enlaza 9). Se muestran los 18 en una lista compacta agrupada por programa (en WordPress, el listado de un tipo de contenido). «Programas del club» (descargas, nube, app de registro horario) pasa a Club Gestión y Recursos deja una tarjeta enlace | B0-10, B5-09 |
+| 21/12/2026 | Contador de la Home: cuatro cifras, «30+ años», entidades acompañadas en su digitalización en 2026, personas formadas en 2026 y autodiagnósticos realizados en 2026. Las cifras de Kit Digital y Sherpas Digitales van en su propia ficha. Mientras no llegue el dato: [PENDIENTE: cifra] | B0-02, B3-06 |
+| 21/12/2026 | Programas 2027: DigitalizaciONG, CiudadanIA y Sherpas Digitales. Espacio Ágil no sigue. Puerto Cero, InnovACCIÓN y Espacio Ágil pasan a una sección «Programas anteriores» al final de Programas, con tarjetas compactas y la etiqueta «Finalizado» | B0-03, B3-08, B5-01, B1-09 |
+| 21/12/2026 | Servicios: de momento siguen los 13 actuales, a la espera del catálogo 2027 del equipo para contrastarlo. Laboratorio Digital y Asesoría Digital para Entidades son servicios gratuitos de DigitalizaciONG: pasan a Servicios con la etiqueta «Gratuito». Servicio de web y redes: sin confirmar | B0-04, B3-07, B3-08, B4-03 |
