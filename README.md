@@ -36,3 +36,16 @@ y abre http://localhost:8000
 Las páginas llevan `noindex` para que Google no indexe la maqueta.
 
 (Sergi Pique - 2026-11-23)
+
+## Cabecera, pie y modo de color: se editan en `parciales/`
+
+La barra de cabecera (logo, menú, buscador, menú móvil y botón), el pie y el script que fija el modo de color antes de pintar están copiados en cada página, pero **la fuente única está en `parciales/`**. En las páginas van entre marcas `<!-- parcial:nombre -->` y `<!-- /parcial:nombre -->`; no se editan ahí.
+
+Después de cambiar un parcial:
+
+```
+python3 herramientas/parciales.py             # copia los parciales en todas las páginas
+python3 herramientas/parciales.py --comprobar  # avisa si alguna página no coincide
+```
+
+El script marca con `aria-current="page"` el apartado del menú de cada página. En WordPress, `cabecera.html` y `pie.html` pasan a ser las plantillas `header` y `footer` del tema.
