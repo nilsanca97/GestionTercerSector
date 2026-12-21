@@ -709,7 +709,9 @@
     { id: 'magenta', grupo: 'Claros', nombre: 'Magenta suave', desc: 'Blanco con tintes magenta y acentos lima.', c: ['#FFFFFF', '#1E1620', '#CE0BA5', '#FBEEF8'] }
   ];
   var porId = function (id) { return PALETAS.filter(function (p) { return p.id === id; })[0] || PALETAS[0]; };
-  // Automático (B1-07, 2026-12-21): sigue prefers-color-scheme del dispositivo mientras no se elija una paleta
+  // Paleta inicial según el dispositivo (B1-07, 2026-12-21): mientras no se elija una de las seis, sigue prefers-color-scheme
+  // (claro → Papel, oscuro → Gestión Tercer Sector). La elegida se guarda en el navegador y manda en las visitas siguientes.
+  // No hay opción «Automático» en el selector; ?paleta=auto en la URL borra la elección guardada (útil para probar)
   var CLARO = 'papel', OSCURO = 'gts';
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   var delSistema = function () { return mq && mq.matches ? CLARO : OSCURO; };
@@ -726,17 +728,17 @@
   var btn = box.querySelector('.modo-btn'), menu = box.querySelector('.modo-menu'), items = [], mms = [];
 
   var pon = function (id, guardar) {
-    if (guardar) { auto = id === 'auto'; }
+    if (guardar) { auto = false; }
     if (id === 'auto') { id = delSistema(); }
-    var p = porId(id), sel = auto ? 'auto' : p.id;
+    var p = porId(id), sel = p.id;
     root.setAttribute('data-paleta', p.id);
     if (auto) { root.setAttribute('data-modo', 'auto'); } else { root.removeAttribute('data-modo'); }
     items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.paleta === sel ? 'true' : 'false'); });
     mms.forEach(function (b) { var on = b.dataset.paleta === sel; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var sw = btn.querySelectorAll('.modo-sw i');
     sw[0].style.background = p.c[0]; sw[1].style.background = p.c[2]; sw[2].style.background = p.c[3];
-    btn.setAttribute('aria-label', 'Modo de color: ' + (auto ? 'automático, ' : '') + p.nombre + '. Cambiar paleta');
-    if (guardar) { try { if (auto) { localStorage.removeItem('gts-paleta'); } else { localStorage.setItem('gts-paleta', p.id); } } catch (e) {} }
+    btn.setAttribute('aria-label', 'Modo de color: ' + p.nombre + '. Cambiar paleta');
+    if (guardar) { try { localStorage.setItem('gts-paleta', p.id); } catch (e) {} }
     document.dispatchEvent(new CustomEvent('gts:paleta', { detail: { id: p.id } }));
   };
   var abre = function () {
@@ -749,14 +751,6 @@
     box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
     if (foco) { btn.focus(); }
   };
-
-  var bAuto = document.createElement('button');
-  bAuto.type = 'button'; bAuto.className = 'modo-item'; bAuto.tabIndex = -1; bAuto.dataset.paleta = 'auto';
-  bAuto.setAttribute('role', 'menuitemradio'); bAuto.setAttribute('aria-checked', 'false');
-  bAuto.innerHTML = '<span class="modo-tile modo-tile-auto" aria-hidden="true"><span style="background:#0D0A0D"></span><span style="background:#F7F6EF"></span></span>' +
-    '<span><b>Automático</b><small>Claro u oscuro según tu dispositivo (Papel o Gestión Tercer Sector).</small></span><span class="modo-ok" aria-hidden="true">✓</span>';
-  bAuto.addEventListener('click', function () { pon('auto', true); cierra(true); });
-  menu.appendChild(bAuto); items.push(bAuto);
 
   ['Oscuros', 'Claros'].forEach(function (g) {
     var h = document.createElement('div');
@@ -780,12 +774,6 @@
     fila.className = 'mnav-modo';
     fila.innerHTML = '<span id="mnavModoLbl">Modo</span><div role="radiogroup" aria-labelledby="mnavModoLbl"></div>';
     var grupo = fila.querySelector('div');
-    var sa = document.createElement('button');
-    sa.type = 'button'; sa.className = 'mm-sw mm-sw-auto'; sa.dataset.paleta = 'auto';
-    sa.setAttribute('role', 'radio'); sa.setAttribute('aria-checked', 'false'); sa.setAttribute('aria-label', 'Automático, según el dispositivo');
-    sa.innerHTML = '<span aria-hidden="true" style="background:linear-gradient(135deg,#0D0A0D 50%,#F7F6EF 50%)"></span>';
-    sa.addEventListener('click', function () { pon('auto', true); });
-    grupo.appendChild(sa); mms.push(sa);
     PALETAS.forEach(function (p) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'mm-sw'; b.dataset.paleta = p.id;
@@ -816,7 +804,7 @@
   });
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) { cierra(false); } });
   pon(root.getAttribute('data-paleta') || 'gts', false);
-  // Si el dispositivo cambia de claro a oscuro (o al revés) con la página abierta, el modo automático lo sigue
+  // Si el dispositivo cambia de claro a oscuro (o al revés) con la página abierta y no hay paleta elegida, la página lo sigue
   if (mq) {
     var cambia = function () { if (auto) { pon('auto', false); } };
     if (mq.addEventListener) { mq.addEventListener('change', cambia); } else if (mq.addListener) { mq.addListener(cambia); }
