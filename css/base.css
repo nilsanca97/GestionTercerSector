@@ -11,13 +11,7 @@ img{max-width:100%;display:block}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
-/* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:999px;padding:0 24px;font:600 15px/1 'Archivo Expanded',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .4s var(--ease),background .25s,color .25s}
-.btn:hover{transform:translateY(-2px)}
-.b-lima{background:var(--lime);color:var(--ink)}.b-lima:hover{background:#d6ff3d;color:var(--ink)}
-.b-osc{background:var(--ink);color:var(--cream)}.b-osc:hover{background:#1c3e2b;color:var(--cream)}
-.b-lin{box-shadow:inset 0 0 0 1.5px currentColor;background:transparent;color:inherit}
-.b-lin:hover{color:inherit}
+/* Botones: se definen en css/componentes.css (B1-02) */
 
 /* Barra del HUB y cabecera */
 .hubbar{background:#050b07;border-bottom:1px solid rgba(241,245,238,.08)}
@@ -88,11 +82,8 @@ img{max-width:100%;display:block}
 .card h3{margin:0;font:400 24px/1.02 var(--accent)}
 .card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft)}
 .dark .card p,.tex .card p{color:#c9d4cc}
-a.card{transition:background .45s,color .45s,transform .5s var(--ease)}
-a.card:hover{background:var(--ink);color:var(--cream);transform:translateY(-6px)}
-a.card:hover p{color:#c3cdc5}
+/* Hover de las tarjetas enlace: css/componentes.css (B1-03) */
 .go{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;transition:transform .5s var(--ease),background .3s}
-a.card:hover .go{background:var(--lime);color:var(--ink);transform:rotate(-45deg)}
 .num{font:italic 400 48px/1 var(--accent);color:var(--mag)}
 .dark .num,.tex .num{color:var(--lime)}
 .ico{width:48px;height:48px;border-radius:14px;background:#e6f7b0;color:#2b3a06;display:flex;align-items:center;justify-content:center}
@@ -114,13 +105,13 @@ a.card:hover .go{background:var(--lime);color:var(--ink);transform:rotate(-45deg
 .dark .todo,.tex .todo{color:#f3a6e0;background:rgba(224,72,190,.14)}
 
 /* Preguntas frecuentes */
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{display:flex;justify-content:space-between;gap:16px;padding:22px 0;cursor:pointer;list-style:none;font:500 17px/1.4 'Archivo Expanded',sans-serif}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:italic 400 28px/1 var(--accent);color:var(--mag);transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 22px;color:var(--soft);max-width:760px}
+:is(.faq,.acord) details{border-top:1px solid var(--line)}
+:is(.faq,.acord) details:last-child{border-bottom:1px solid var(--line)}
+:is(.faq,.acord) summary{display:flex;justify-content:space-between;gap:16px;padding:22px 0;cursor:pointer;list-style:none;font:500 17px/1.4 'Archivo Expanded',sans-serif}
+:is(.faq,.acord) summary::-webkit-details-marker{display:none}
+:is(.faq,.acord) summary::after{content:"+";font:italic 400 28px/1 var(--accent);color:var(--mag);transition:transform .3s}
+:is(.faq,.acord) details[open] summary::after{transform:rotate(45deg)}
+:is(.faq,.acord) details p{margin:0 0 22px;color:var(--soft);max-width:760px}
 
 /* Formularios */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -222,8 +213,6 @@ div.row-l:hover{color:var(--ink)}div.row-l:hover p{color:var(--soft)}
 .rail.drag{scroll-snap-type:none}
 .rail .pc{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink)}
 .rail .pc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;transition:transform .6s var(--ease)}
-.rail .pc:hover img{transform:scale(1.02)}
-.rail .pc .tg{position:absolute;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(241,245,238,.9);font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .rail .pc h3{margin:0;font:400 24px/1.15 var(--display);letter-spacing:-.02em}
 .dragc{position:fixed;left:0;top:0;z-index:80;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--mag);color:#fff;display:flex;align-items:center;justify-content:center;font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transform:scale(0);transition:transform .25s var(--ease)}
 .dragc.on{transform:scale(1)}

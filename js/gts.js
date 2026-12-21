@@ -208,6 +208,34 @@
     rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
+  // Textos que piden pasar el cursor: en pantallas táctiles se cambian por su versión data-tactil (B1-10, 2026-12-21)
+  if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+    document.querySelectorAll('[data-tactil]').forEach(function (el) { el.textContent = el.getAttribute('data-tactil'); });
+  }
+
+  // Órbita en móvil: acordeón con los mismos tipos y descripciones (data-d), visible por debajo de 720 px (B1-10).
+  // En WordPress, el acordeón se pinta en la plantilla a partir de los mismos campos.
+  document.querySelectorAll('.orbit').forEach(function (o) {
+    var nds = o.querySelectorAll('.nd');
+    if (!nds.length) { return; }
+    var ac = document.createElement('div');
+    ac.className = 'acord orbit-acord';
+    nds.forEach(function (n) {
+      var nombre = n.textContent.trim(), d = (n.getAttribute('data-d') || '').trim();
+      if (!d || d === nombre) {
+        var solo = document.createElement('p');
+        solo.className = 'orbit-solo';
+        solo.textContent = nombre;
+        ac.appendChild(solo);
+        return;
+      }
+      var det = document.createElement('details'), sum = document.createElement('summary'), p = document.createElement('p');
+      sum.textContent = nombre; p.textContent = d;
+      det.appendChild(sum); det.appendChild(p); ac.appendChild(det);
+    });
+    o.parentNode.insertBefore(ac, o.nextSibling);
+  });
+
   // Órbita: al pasar por un nodo, el centro cuenta qué es
   document.querySelectorAll('.orbit').forEach(function (o) {
     var core = o.querySelector('.core span');
@@ -545,16 +573,6 @@
   }
 })();
 
-/* Fichas de servicio: foco que sigue al cursor en las tarjetas oscuras (Sergi Pique - 2026-11-24) */
-(function () {
-  document.querySelectorAll('.fx-d .fx-card').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-})();
 
 /* Maqueta funcional: buscador del sitio, área de usuario y formularios por correo (Sergi Pique - 2026-11-26) */
 (function () {

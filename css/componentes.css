@@ -1,0 +1,90 @@
+/* Sistema de componentes de Gestión Tercer Sector (bloque 1b, 2026-12-21)
+   Cada componente se define UNA vez aquí y se reutiliza en todas las páginas. No se crean variantes por página ni
+   reglas que lo repinten según la sección: si hace falta una variante, se añade aquí y se documenta en
+   proyecto/Inventario de componentes.md.
+   Los colores salen de las variables de la paleta (css/noche.css) o de currentColor, así que el mismo componente
+   funciona en secciones claras, oscuras y de acento. Las paletas del selector «Modo» se generan con
+   tools/paletas.mjs, que también lee este archivo.
+   En WordPress: estilos de bloque y patrones del tema (ver la nota de cada componente). */
+
+/* ---------- 1. Botones (B1-02) ----------
+   .btn.b-lima  Principal: la acción del bloque (una por bloque). Relleno del color de acento de la paleta.
+   .btn.b-lin   Secundario: el resto. Contorno del color del texto de la sección; al pasar, se tiñe un poco.
+   .b-txt       Enlace con flecha: acciones menores (Más información, Descargar, Llamar). La flecha va en
+                <span aria-hidden="true">→</span> y se desplaza al pasar.
+   Sobre un fondo del color de acento (.sec.mag, boletín de la Home, .fondo-acento) el principal pasa a negro.
+   WordPress: bloque Botones (core/button) con los estilos «Relleno», «Contorno» y «Enlace». */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:999px;font:600 15px/1 'Archivo Expanded',sans-serif;text-decoration:none;cursor:pointer;transition:transform .4s var(--ease),background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.b-lima{background:var(--magsolid,#CE0BA5);color:#fff}
+.btn.b-lima:hover{background:var(--magdeep,#A5088A);color:#fff}
+:is(.sec.mag,.home .nl,.fondo-acento) .btn.b-lima{background:#0D0A0D;color:#fff}
+:is(.sec.mag,.home .nl,.fondo-acento) .btn.b-lima:hover{background:#1D141B;color:#fff}
+.btn.b-lin{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.b-lin:hover{color:inherit;background:color-mix(in srgb,currentColor 12%,transparent)}
+.b-txt{display:inline-flex;align-items:center;gap:8px;font:600 15px/1.3 'Archivo Expanded',sans-serif;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .25s}
+.b-txt:hover{color:inherit;text-decoration-color:currentColor}
+.b-txt>[aria-hidden]{display:inline-block;transition:transform .35s var(--ease)}
+.b-txt:hover>[aria-hidden]{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,.b-txt>[aria-hidden]{transition:none;transform:none}}
+
+/* ---------- 2. Tarjetas y su hover (B1-03) ----------
+   Tarjeta de texto (div.card, article.fx-card): sin hover. Si no es un enlace, no se mueve.
+   Tarjeta enlace (a.card y las que llevan foto: .pgc en la Home, .pc en el carril de programas, .nb en Actualidad):
+   un solo hover. Sube 4 px; la flecha redonda (.go, .pgc-go, .ar) se rellena de acento y gira hasta ↗; la foto,
+   si la hay, se acerca a 1,04. a.card toma además el borde de acento (no invierte el fondo).
+   En pantallas táctiles (hover: none) la flecha se ve ya rellena: nada depende del hover.
+   La fila numerada .row-l (listas de Home, Servicios y Programas) es otro componente, igual en las tres páginas.
+   WordPress: patrón «Tarjeta» con la variante «enlace»; la fila, patrón de listado de Servicios o Programas. */
+:is(a.card,.pgc,.rail .pc,.nb){transition:transform .5s var(--ease),border-color .3s,color .3s}
+:is(a.card,.pgc,.rail .pc,.nb):hover{transform:translateY(-4px)}
+a.card:hover{color:inherit;border-color:var(--magsolid,#CE0BA5)}
+:is(a.card .go,.pgc .pgc-go,.nb .ar){transition:transform .5s var(--ease),background .3s,color .3s,border-color .3s}
+:is(a.card:hover .go,.pgc:hover .pgc-go,.nb:hover .ar){background:var(--magsolid,#CE0BA5);border-color:transparent;color:#fff;transform:rotate(-45deg)}
+.rail .pc>span{overflow:hidden;border-radius:20px}
+:is(.pgc,.rail .pc,.nb) img{transition:transform .9s var(--ease),filter .6s}
+:is(.pgc,.rail .pc,.nb):hover img{transform:scale(1.04)}
+@media (hover:none){:is(a.card .go,.pgc .pgc-go,.nb .ar){background:var(--magsolid,#CE0BA5);border-color:transparent;color:#fff;transform:rotate(-45deg)}}
+@media (prefers-reduced-motion:reduce){:is(a.card,.pgc,.rail .pc,.nb),:is(a.card,.pgc,.rail .pc,.nb):hover,:is(.pgc,.rail .pc,.nb):hover img{transform:none}}
+
+/* ---------- 3. Etiquetas (B1-09) ----------
+   .etq            Neutra, texto libre («Destacado», «Punto de partida», «Programa»). Toma el color del texto.
+   .etq.etq-gratis «Gratuito»: servicios y programas sin coste para la entidad.
+   .etq.etq-abierto «Inscripciones abiertas»: convocatoria abierta (lleva un punto que late).
+   .etq.etq-ano    Año de la edición («2027»).
+   .etq.etq-fin    «Finalizado»: programas anteriores.
+   Sobre una foto (.pgc, carril .pc) la neutra, el año y «Finalizado» van sobre cristal oscuro; dentro de una fila
+   .row-l, al pasar el ratón, pasan a blanco sobre el magenta.
+   WordPress: campo «Estado» (desplegable) en los tipos Servicio y Programa, que pinta esta etiqueta. */
+.etq{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 12px;border-radius:999px;font:600 11px/1 'Archivo Expanded',sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;vertical-align:middle;color:inherit;background:color-mix(in srgb,currentColor 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
+.etq-gratis{background:#C4F21D;color:#16281C;box-shadow:none}
+.etq-abierto{background:var(--magsolid,#CE0BA5);color:#fff;box-shadow:none}
+.etq-abierto::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:etqLate 1.8s ease-in-out infinite}
+@keyframes etqLate{50%{opacity:.35}}
+.etq-ano{color:var(--mag,#CE0BA5);background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.etq-fin{background:transparent;opacity:.8;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent)}
+:is(.pgc,.rail .pc) .etq:not(.etq-gratis,.etq-abierto){background:rgba(13,10,13,.62);color:#fff;box-shadow:none;opacity:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.row-l:hover .etq:not(.etq-gratis){background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.row-l h3 .etq,.h1 .etq{margin-left:10px}
+@media (max-width:620px){.row-l h3 .etq{display:flex;width:fit-content;margin:8px 0 0}}
+.etq-sup{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 clamp(10px,1.8vh,16px)}
+.pgc-b .etq-sup{margin-bottom:10px}
+.rail .pc .etq{position:absolute;z-index:1;margin:14px}
+@media (prefers-reduced-motion:reduce){.etq-abierto::before{animation:none}}
+
+/* ---------- 4. Nada importante depende del hover (B1-10) ----------
+   El hover solo decora. Lo que se lee al pasar el ratón tiene que verse también en una pantalla táctil:
+   - texto corto: se muestra siempre con @media (hover:none) (p. ej. la descripción de .pgc en la Home);
+   - texto largo o varios elementos: acordeón .acord con <details>/<summary>; es el mismo componente que las
+     preguntas frecuentes (.faq), definido en css/base.css. WordPress: bloque Detalles (core/details).
+   - los textos que piden «pasa el cursor» llevan data-tactil con la versión para pantallas táctiles (js/gts.js).
+   Órbita de tipos de entidad (Home y Conócenos): por debajo de 720 px el círculo no cabe y queda la lista;
+   js/gts.js crea con los mismos datos (data-d de cada tipo) un acordeón .orbit-acord que sustituye a la lista. */
+.orbit-acord{display:none}
+.orbit-acord summary{font-size:16px;padding:18px 0}
+.orbit-acord .orbit-solo{display:block;padding:18px 0;border-top:1px solid var(--line);font:500 16px/1.4 'Archivo Expanded',sans-serif}
+@media (max-width:720px){
+  .orbit:has(+ .orbit-acord) .nd{display:none}
+  .orbit:has(+ .orbit-acord){margin:0 !important}
+  .orbit-acord{display:block;margin-top:24px}
+}
