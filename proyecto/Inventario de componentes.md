@@ -2,6 +2,8 @@
 
 Actualizado: 21/12/2026 · Rama `bloque-1b-componentes`
 
+**Estado:** propuesta aprobada el 21/12/2026 y aplicada en B1-02, B1-03, B1-04, B1-09 y B1-10, con las cuatro recomendaciones del final: `noche.css` en las fichas de programa, sin foto que siga al cursor en la Home, banda de datos solo en las seis páginas de sección y `modos.css` regenerado. Los componentes están en `css/componentes.css`, que es ahora la referencia; este documento recoge el punto de partida.
+
 Recuento de las variantes que hay hoy en la maqueta de **botones, tarjetas, hovers, bandas de datos y etiquetas**, con la propuesta de una versión única de cada uno. Método: lectura del CSS (`base.css`, `noche.css`, `home.css`, `modos-ajustes.css`) y medición del estilo calculado de cada elemento en las 29 páginas con un navegador sin interfaz, en la paleta Gestión Tercer Sector (oscura) y en Papel (clara), a 1280 px y a 390 px.
 
 Nota previa que afecta a todo: **las fichas de programa (`programa-*.html`) no cargan `css/noche.css`**. En la paleta Gestión Tercer Sector se ven con el estilo antiguo de `base.css` (botón principal en lima, tarjetas blancas, fondo crema), mientras el resto de la web es oscura con magenta. Es la mayor incoherencia de componentes que hay y no se arregla tocando cada componente: se arregla cargando el mismo CSS en todas las páginas (ver decisión 1 al final).
@@ -135,7 +137,7 @@ El HTML de la cinta está **copiado a mano en tres páginas** (dos veces cada un
 
 ---
 
-## Decisiones que necesito antes de cambiar nada
+## Decisiones tomadas (21/12/2026: se aplican las cuatro recomendaciones)
 
 1. **Fichas de programa y `noche.css`.** Para que botones, tarjetas y etiquetas se vean igual en las fichas de programa, propongo cargar `noche.css` en las 8 fichas ya en este bloque (hoy se ven con el estilo antiguo en la paleta GTS). El registro de decisiones lo dejaba para B4-04; adelantarlo cambia el aspecto de esas 8 páginas, sin tocar su contenido.
 2. **Foto que sigue al cursor en la Home**: quitarla (recomendado) o ponerla también en Servicios y Programas.

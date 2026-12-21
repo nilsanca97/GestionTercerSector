@@ -1,6 +1,6 @@
 # Backlog · Revisión de la maqueta de Gestión Tercer Sector
 
-Actualizado: 21/12/2026 (bloque 1a: cabecera) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+Actualizado: 21/12/2026 (bloque 1b: componentes) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
 
 **Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
 **Estado:** Pendiente · En curso · Hecho · Bloqueado
@@ -33,16 +33,16 @@ Actualizado: 21/12/2026 (bloque 1a: cabecera) · Fuente: «Revisión de la maque
 
 | ID | Tarea | Páginas | Prioridad | Esfuerzo | Depende de | Estado |
 |---|---|---|---|---|---|---|
-| B1-01 | Inventario de componentes: listar las variantes actuales de botones, tarjetas, hovers, bandas y etiquetas | Todas | Alta | M | — | Pendiente |
-| B1-02 | Unificar botones (p. ej. «Ver los servicios» en Home y «Más miembros del equipo» en Conócenos; botones de Recursos y la app de registro horario) | Todas | Alta | M | B1-01 | Pendiente |
-| B1-03 | Unificar el hover de tarjetas: un solo comportamiento (con o sin imagen) en Home, Servicios, Programas y Recursos | Todas | Alta | M | B1-01 | Pendiente |
-| B1-04 | Banda de datos única: mismo componente y misma posición en todas las páginas interiores (hoy varía o falta en Programas y Contacta) | Interiores | Media | M | B1-01 | Pendiente |
+| B1-01 | Inventario de componentes: listar las variantes actuales de botones, tarjetas, hovers, bandas y etiquetas | Todas | Alta | M | — | Hecho |
+| B1-02 | Unificar botones (p. ej. «Ver los servicios» en Home y «Más miembros del equipo» en Conócenos; botones de Recursos y la app de registro horario) | Todas | Alta | M | B1-01 | Hecho |
+| B1-03 | Unificar el hover de tarjetas: un solo comportamiento (con o sin imagen) en Home, Servicios, Programas y Recursos | Todas | Alta | M | B1-01 | Hecho |
+| B1-04 | Banda de datos única: mismo componente y misma posición en todas las páginas interiores (hoy varía o falta en Programas y Contacta) | Interiores | Media | M | B1-01 | Hecho |
 | B1-05 | Submenús de Servicios y Programas con el mismo aspecto | Cabecera | Alta | S | — | Hecho |
 | B1-06 | Navegación en móvil durante el scroll: comportamiento de la navbar principal y las secundarias, botón «volver arriba» | Todas | Alta | M | — | Hecho |
 | B1-07 | Modo claro/oscuro según las preferencias del dispositivo (`prefers-color-scheme`) | Todas | Media | S | — | Hecho |
 | B1-08 | Botón de cabecera: sustituir «Pide presupuesto» por el autodiagnóstico en todas las páginas | Cabecera | Alta | S | B0-05 | Hecho |
-| B1-09 | Componente de etiqueta de estado («Gratuito», «Inscripciones abiertas», «2027») | Común | Media | S | B1-01 | Pendiente |
-| B1-10 | Contenido que solo aparece con hover → visible o en acordeón al tocar en móvil (patrón común) | Común | Alta | S | — | Pendiente |
+| B1-09 | Componente de etiqueta de estado («Gratuito», «Inscripciones abiertas», «2027») | Común | Media | S | B1-01 | Hecho |
+| B1-10 | Contenido que solo aparece con hover → visible o en acordeón al tocar en móvil (patrón común) | Común | Alta | S | — | Hecho |
 | B1-11 | Valorar sacar la cabecera y el pie a un único archivo incluido (hoy están copiados en unos 30 HTML) | Todas | Media | M | — | Hecho |
 
 ## Bloque 2 · Quick wins
@@ -108,6 +108,7 @@ Actualizado: 21/12/2026 (bloque 1a: cabecera) · Fuente: «Revisión de la maque
 | WP-03 | Pasar los componentes del sistema de diseño a bloques o patrones | Pendiente |
 | WP-04 | Plan de migración de contenidos y redirecciones desde las URL actuales | Pendiente |
 | WP-05 | Deuda de la maqueta: `parciales/cabecera.html` y `parciales/pie.html` pasan a las plantillas header y footer del tema; los enlaces del menú y de los desplegables, hoy escritos a mano, salen de los menús de WordPress y del listado de Servicios y Programas | Pendiente |
+| WP-06 | Deuda de la maqueta: en móvil, el acordeón de la órbita de tipos de entidad (Home y Conócenos) lo crea `js/gts.js` a partir de los `data-d` de la órbita; en WordPress se pinta en la plantilla con los mismos campos. La versión `?v=` de CSS y JS la pone `parciales.py`; en WordPress, `wp_enqueue_style` / `wp_enqueue_script` | Pendiente |
 
 ---
 
@@ -139,3 +140,11 @@ Actualizado: 21/12/2026 (bloque 1a: cabecera) · Fuente: «Revisión de la maque
 | 21/12/2026 | Se quita la opción «Automático» del selector: quedan los 6 modos. Sin elección guardada, la paleta inicial sigue al dispositivo (claro → Papel, oscuro → Gestión Tercer Sector); la que elija la persona se guarda en su navegador y se carga en las visitas siguientes | B1-07 |
 | 21/12/2026 | Público en los textos: «entidades del tercer sector y la economía social». Se mantiene «sin ánimo de lucro» donde no describe a nuestro público: entidades beneficiarias de Kit Digital y Kit Consulting, licencias de TechSoup (Espacio Ágil) y organizaciones colaboradoras de Asesorías municipales. Pendiente de revisar en otro bloque: «asociaciones y fundaciones» en la entrada de Conócenos y de varias páginas | B2-10 |
 | 21/12/2026 | Las fichas de programa no cargan `css/noche.css`, así que el panel del menú y el «Un portal de» del pie pasan a `menu.css` y `pie.css`. Llevar las fichas de programa al mismo sistema de estilos queda para la plantilla de programa | B1-05, B4-04 |
+| 21/12/2026 | `herramientas/parciales.py` añade `?v=<hash>` (8 caracteres del SHA-1 del contenido) a todos los enlaces a CSS y JS propios de las páginas, también fuera de los parciales, para que la vista previa de GitHub Pages no sirva copias viejas; `--comprobar` avisa de las versiones desfasadas. En WordPress lo hace `wp_enqueue_style` / `wp_enqueue_script` con su parámetro de versión | Todo, WP-06 |
+| 21/12/2026 | Los componentes se definen una sola vez en `css/componentes.css` (botones, tarjetas, etiquetas, patrón sin hover), cargado en todas las páginas después de `noche.css`; el inventario y las reglas están en `proyecto/Inventario de componentes.md`. Las fichas de programa cargan ya `noche.css` (se adelanta lo que el registro dejaba para B4-04) | B1-01, B4-04 |
+| 21/12/2026 | Botones: tres variantes. Principal `.btn.b-lima` (acento de la paleta), secundario `.btn.b-lin` (contorno del color del texto de la sección) y enlace `.b-txt` (texto con flecha). Desaparece `.b-osc` y las reglas que repintaban los botones según la sección; los envíos de formulario son principales. Sobre fondo de acento (`.sec.mag`, boletín, `.fondo-acento`) el principal pasa a negro. Altura única de 48 px | B1-02, B5-10 |
+| 21/12/2026 | Tarjetas: las de texto no tienen hover; las tarjetas enlace (`a.card`, `.pgc`, `.pc`, `.nb`) comparten un solo hover (suben 4 px, flecha de acento que gira hasta ↗, foto a 1,04) y en táctil muestran la flecha ya rellena. La fila numerada `.row-l` es igual en Home, Servicios y Programas: se quita la foto que seguía al cursor en la Home | B1-03, B3-05, B5-08 |
+| 21/12/2026 | Banda de datos: un solo parcial, `parciales/banda-datos.html`, justo debajo del hero en Conócenos, Servicios, Programas, Recursos, Contacta y Club Gestión. No va en la Home (tiene su contador) ni en las fichas (bloque de B4-02). Contenido sin cambios hasta B0-02 | B1-04, B0-02 |
+| 21/12/2026 | Etiqueta `.etq` con variantes Gratuito, Inscripciones abiertas, 2027 y Finalizado (y neutra). Aplicada: Laboratorio Digital y Asesoría Digital → Gratuito; DigitalizaciONG y Sherpas Digitales → 2027; Espacio Ágil y Puerto Cero → Finalizado (en Programas, Home, carril y hero de cada ficha). «Inscripciones abiertas» se pondrá cuando haya convocatoria de Sherpas [PENDIENTE: fecha] | B1-09, B4-04, B5-01 |
+| 21/12/2026 | Nada importante depende del hover: texto corto visible en táctil; texto largo en acordeón `.acord` (el mismo de las preguntas frecuentes). La órbita de tipos de entidad pasa a acordeón en móvil; los textos «pasa el cursor» llevan versión táctil (`data-tactil`). «Entidades educativas y sociales» no tiene descripción en la órbita [PENDIENTE: texto] | B1-10, B5-02 |
+| 21/12/2026 | `css/modos.css` se regenera con `tools/paletas.mjs` en cada bloque que toque el CSS (también lee `componentes.css`). «Volver arriba» queda fuera del generador para verse igual en todas las paletas | Todo |
