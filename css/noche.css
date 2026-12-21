@@ -598,11 +598,11 @@ a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
 a.pp-club{transition:transform .25s var(--ease,ease),box-shadow .25s}
 a.pp-club:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(29,20,27,.7)}
 @media (prefers-reduced-motion:reduce){.hp-news button:hover,a.pp-club:hover{transform:none}.faq summary:hover::after{transform:none}}
-/* «Pide presupuesto» sin repetir: si la cabecera de la página ya tiene ese botón, el de la barra aparece al bajar; en la propia página de presupuesto no se muestra (Sergi Pique - 2026-12-07) */
-.hd .w>a.btn[href="presupuesto.html"]{transition:opacity .35s,visibility .35s,transform .35s var(--ease,ease)}
-body:has(.hx-acts a[href*="presupuesto"],.phx-foot a[href*="presupuesto"]) .hd:not(.flo) .w>a.btn[href="presupuesto.html"]{opacity:0;visibility:hidden;transform:translateY(-6px)}
+/* Botón de cabecera sin repetir: si el hero de la página ya lleva la llamada al autodiagnóstico, el de la barra aparece al bajar; en la propia ficha del autodiagnóstico no se muestra (B1-08, 2026-12-21) */
+.hd .w>a.hd-cta{transition:opacity .35s,visibility .35s,transform .35s var(--ease,ease)}
+body:has(.hx-acts a[href*="autodiagnostico"],.phx-foot a[href*="autodiagnostico"]) .hd:not(.flo) .w>a.hd-cta{opacity:0;visibility:hidden;transform:translateY(-6px)}
 .hd .w>a.btn[aria-current="page"]{display:none}
-@media (prefers-reduced-motion:reduce){.hd .w>a.btn[href="presupuesto.html"]{transition:none}}
+@media (prefers-reduced-motion:reduce){.hd .w>a.hd-cta{transition:none}}
 
 /* Órbita de «Con quién trabajamos»: cabe entera en la pantalla y el texto del centro nunca rebasa el círculo (2026-12-02) */
 @media (min-width:721px){

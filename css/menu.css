@@ -79,6 +79,10 @@
 @media (min-width:1320px){.hd .modo-btn{padding:0 12px 0 10px}.hd .modo-lbl,.hd .modo-chev{display:inline-block}}
 @media (max-width:600px){.hd .modo{display:none}}
 @media (prefers-reduced-motion:reduce){.hd .modo-menu,.hd .modo-chev{transition:none}}
+/* Botón de cabecera «Haz tu autodiagnóstico» (B1-08): la llamada principal en todas las páginas (2026-12-21) */
+.hd .w>.hd-cta{min-height:38px;padding:0 16px;font-size:13px}
+.hd .w>.ic{flex:none}
+@media (max-width:900px){.hd .w>.hd-cta{display:none}}
 /* Con el selector «Modo» la cabecera va más justa: el logo y el botón no se encogen ni se parten (2026-12-02) */
 .hd .brand,.hd .w>.btn{flex:none;white-space:nowrap}
 .hd .modo-lbl,.hd .modo-chev{display:none !important}
