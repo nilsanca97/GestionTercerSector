@@ -545,16 +545,6 @@
   }
 })();
 
-/* Fichas de servicio: foco que sigue al cursor en las tarjetas oscuras (Sergi Pique - 2026-11-24) */
-(function () {
-  document.querySelectorAll('.fx-d .fx-card').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-})();
 
 /* Maqueta funcional: buscador del sitio, área de usuario y formularios por correo (Sergi Pique - 2026-11-26) */
 (function () {

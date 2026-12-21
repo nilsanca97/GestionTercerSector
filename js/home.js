@@ -232,21 +232,6 @@
     cnt.forEach(function (el) { cio.observe(el); });
   }
 
-  // ---------- Foto que sigue al cursor en las filas ----------
-  var pv = document.querySelector('.rowpv');
-  if (pv && fine && !quiet) {
-    var tx = 0, ty = 0, x = 0, y = 0, on = false, rf = 0;
-    var follow = function () { x += (tx - x) * 0.18; y += (ty - y) * 0.18; pv.style.left = x + 'px'; pv.style.top = y + 'px'; rf = on || Math.abs(tx - x) > 0.5 ? requestAnimationFrame(follow) : 0; };
-    document.querySelectorAll('.rows.prev .row-l[data-img]').forEach(function (r) {
-      r.addEventListener('mouseenter', function (e) {
-        pv.src = r.getAttribute('data-img');
-        if (!on) { x = tx = e.clientX + 150; y = ty = e.clientY; }
-        on = true; pv.classList.add('on'); if (!rf) { rf = requestAnimationFrame(follow); }
-      });
-      r.addEventListener('mousemove', function (e) { tx = e.clientX + 150; ty = e.clientY; });
-      r.addEventListener('mouseleave', function () { on = false; pv.classList.remove('on'); });
-    });
-  }
 
   // ---------- Mapa de sedes en puntos ----------
   var mapa = document.getElementById('mapa');

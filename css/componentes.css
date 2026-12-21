@@ -27,3 +27,23 @@
 .b-txt>[aria-hidden]{display:inline-block;transition:transform .35s var(--ease)}
 .b-txt:hover>[aria-hidden]{transform:translateX(3px)}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,.b-txt>[aria-hidden]{transition:none;transform:none}}
+
+/* ---------- 2. Tarjetas y su hover (B1-03) ----------
+   Tarjeta de texto (div.card, article.fx-card): sin hover. Si no es un enlace, no se mueve.
+   Tarjeta enlace (a.card y las que llevan foto: .pgc en la Home, .pc en el carril de programas, .nb en Actualidad):
+   un solo hover. Sube 4 px; la flecha redonda (.go, .pgc-go, .ar) se rellena de acento y gira hasta ↗; la foto,
+   si la hay, se acerca a 1,04. a.card toma además el borde de acento (no invierte el fondo).
+   En pantallas táctiles (hover: none) la flecha se ve ya rellena: nada depende del hover.
+   La fila numerada .row-l (listas de Home, Servicios y Programas) es otro componente, igual en las tres páginas.
+   WordPress: patrón «Tarjeta» con la variante «enlace»; la fila, patrón de listado de Servicios o Programas. */
+:is(a.card,.pgc,.rail .pc,.nb){transition:transform .5s var(--ease),border-color .3s,color .3s}
+:is(a.card,.pgc,.rail .pc,.nb):hover{transform:translateY(-4px)}
+a.card:hover{color:inherit;border-color:var(--magsolid,#CE0BA5)}
+:is(a.card .go,.pgc .pgc-go,.nb .ar){transition:transform .5s var(--ease),background .3s,color .3s,border-color .3s}
+:is(a.card:hover .go,.pgc:hover .pgc-go,.nb:hover .ar){background:var(--magsolid,#CE0BA5);border-color:transparent;color:#fff;transform:rotate(-45deg)}
+.rail .pc>span{overflow:hidden;border-radius:20px}
+:is(.pgc,.rail .pc,.nb) img{transition:transform .9s var(--ease),filter .6s}
+:is(.pgc,.rail .pc,.nb):hover img{transform:scale(1.04)}
+@media (hover:none){:is(a.card .go,.pgc .pgc-go,.nb .ar){background:var(--magsolid,#CE0BA5);border-color:transparent;color:#fff;transform:rotate(-45deg)}}
+@media (prefers-reduced-motion:reduce){:is(a.card,.pgc,.rail .pc,.nb),:is(a.card,.pgc,.rail .pc,.nb):hover,:is(.pgc,.rail .pc,.nb):hover img{transform:none}}
+.rail .pc .tg{z-index:1}
