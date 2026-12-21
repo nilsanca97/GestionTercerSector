@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <!-- Paleta guardada antes de pintar (selector «Modo»); «gts» es la de siempre -->
 <!-- parcial:modo-inicial -->
-<script>(function(d){var ok={gts:1,bosque:1,verde:1,papel:1,lima:1,magenta:1},p=null;try{var q=new URLSearchParams(location.search).get("paleta");if(ok[q]){p=q;localStorage.setItem("gts-paleta",q)}else{p=localStorage.getItem("gts-paleta")}}catch(e){}d.setAttribute("data-paleta",ok[p]?p:"gts")})(document.documentElement)</script>
+<script>(function(d){var ok={gts:1,bosque:1,verde:1,papel:1,lima:1,magenta:1},p=null;try{var q=new URLSearchParams(location.search).get("paleta");if(q==="auto"){localStorage.removeItem("gts-paleta")}else if(ok[q]){p=q;localStorage.setItem("gts-paleta",q)}else{p=localStorage.getItem("gts-paleta")}}catch(e){}if(!ok[p]){d.setAttribute("data-modo","auto");p=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"papel":"gts"}d.setAttribute("data-paleta",p)})(document.documentElement)</script>
 <!-- /parcial:modo-inicial -->
 <link rel="stylesheet" href="css/fuentes.css">
 <link rel="stylesheet" href="css/base.css">
