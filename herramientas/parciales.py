@@ -1,4 +1,4 @@
-# Copia la cabecera, el pie y el script de modo de color desde parciales/ a todas las páginas (B1-11, 2026-12-21)
+# Copia la cabecera, el pie, el script de modo de color y la banda de datos desde parciales/ a todas las páginas (B1-11, 2026-12-21)
 #
 #   python3 herramientas/parciales.py             copia los parciales en las páginas
 #   python3 herramientas/parciales.py --comprobar  solo avisa si alguna página no coincide (no escribe nada)
@@ -20,7 +20,9 @@ import glob, hashlib, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 
-PARCIALES = ('modo-inicial', 'cabecera', 'pie')
+PARCIALES = ('modo-inicial', 'cabecera', 'pie', 'banda-datos')
+# Parciales que solo llevan algunas páginas: se copian donde están las marcas y no se avisa si faltan
+OPCIONALES = ('banda-datos',)
 EXCLUIDAS = ('arquitectura.html',)
 
 
@@ -81,6 +83,8 @@ def main():
         for n, cuerpo in (fuentes.items() if f not in EXCLUIDAS else ()):
             patron = re.compile(r'(<!-- parcial:%s -->\n)[\s\S]*?(\n<!-- /parcial:%s -->)' % (n, n))
             if not patron.search(nuevo):
+                if n in OPCIONALES:
+                    continue
                 sin_marca.append('%s (%s)' % (f, n))
                 continue
             bloque = marca_actual(cuerpo, f) if n == 'cabecera' else cuerpo
