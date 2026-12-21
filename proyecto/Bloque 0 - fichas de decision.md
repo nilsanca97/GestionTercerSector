@@ -115,6 +115,21 @@ Según la revisión: en 2027 siguen DigitalizaciONG, CiudadanIA y Sherpas Digita
 **Recomendación para lo que no sigue:** una sección «Programas anteriores» al final de Programas con tarjetas compactas y la etiqueta «Finalizado» (no se pierde el SEO ni la trayectoria), en lugar de borrar las fichas.
 **Desbloquea:** B3-08, B4-05, B5-01.
 
+#### Datos de CiudadanIA para la ficha (recibidos el 21/12/2026)
+Fuente: «CiudadanIA · Ficha del programa para la web» (equipo). Solo el contenido apto para la web.
+- **Nombre completo:** CiudadanIA, programa para la incorporación ética, crítica y social de la inteligencia artificial en el tercer sector.
+- **Lema:** «Inteligencia artificial al servicio del desarrollo social».
+- **Impulsa:** Fundación Conecta+, desde el Área de Transformación Digital y Gestión del Tercer Sector. Ámbito estatal. Financiado por convocatoria pública estatal [PENDIENTE: nombre de la convocatoria y logos obligatorios].
+- **Coste:** gratuito. **Arranque:** 1 de enero de 2027; se desarrolla «a lo largo de 2027» (los meses del calendario son orientativos: no publicarlos todavía).
+- **En qué consiste:** formación, experimentación y acompañamiento para incorporar la IA de forma ética, segura y al servicio de las personas, con enfoque de derechos, perspectiva de género y accesibilidad. Responde a dudas reales: qué datos compartir, riesgos de sesgo, qué pide el Reglamento europeo de IA, cómo supervisar una herramienta automática.
+- **Qué incluye:** diagnóstico de IA en las entidades · formación online para profesionales (webinars, masterclass, píldoras, repositorio) · laboratorio de innovación social con mentoría · guía de IA responsable (protocolos, riesgos, normativa, modelo de política interna) · encuentro estatal.
+- **A quién se dirige:** profesionales del tercer sector (equipos técnicos, intervención social, coordinación, innovación) y entidades de todo el Estado que empiezan con la IA o quieren ordenar su uso; abierto también a la economía social (cooperativas).
+- **Inscripción:** todavía no abierta (campaña prevista entre diciembre de 2026 y febrero de 2027). Texto mientras tanto: «La inscripción para entidades abrirá próximamente. Si quieres enterarte la primera, suscríbete a nuestro boletín.» Botón: «Quiero que me aviséis»; al abrir, «Inscribe a tu entidad». [PENDIENTE: fechas de apertura y cierre, enlace al formulario, plazas y requisitos, contacto].
+- **Tarjeta (≈ 25 palabras):** «CiudadanIA acompaña a las entidades del tercer sector para usar la inteligencia artificial de forma ética, segura y al servicio de las personas. Formación, laboratorio y guía práctica.»
+- **SEO:** title «CiudadanIA, inteligencia artificial ética para el Tercer Sector | Fundación Conecta+»; meta description «Programa estatal para que las entidades sociales usen la IA con criterio: formación, laboratorio de innovación y guía práctica sobre el Reglamento europeo de IA.» URL de la landing: la decide el equipo web.
+- **No va en la web:** indicadores, presupuesto, encaje en la convocatoria, ni el nombre «Conecta IA».
+- **Etiquetas (B1-09):** «2027» y «Gratuito»; no «Inscripciones abiertas» hasta que abra.
+
 ### B0-04 · Catálogo de servicios
 **Pendiente del equipo:** confirmar que los 13 servicios actuales siguen en 2027; que Laboratorio Digital y Asesoría Digital para Entidades pasan a Servicios como gratuitos (y si dependen de que DigitalizaciONG siga financiado); si existe un servicio de web y redes sociales y, si existe, nombre y qué incluye.
 **Recomendación:** si no hay servicio de web y redes, la barra 3 de B0-07 enlaza a Transformación digital (que ya menciona web) en lugar de inventar un servicio.
