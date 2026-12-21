@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FUENTES = ['css/base.css', 'css/pie.css', 'css/menu.css', 'css/home.css', 'css/noche.css'];
+const FUENTES = ['css/base.css', 'css/pie.css', 'css/menu.css', 'css/home.css', 'css/noche.css', 'css/componentes.css'];
 const SALIDA = 'css/modos.css';
 
 /* ---------- paletas ----------
@@ -241,6 +241,8 @@ function reglas(nodos, id, P) {
     if (n.at) { const r = reglas(n.hijos, id, P); if (r) out += `${n.at}{\n${r}}\n`; continue; }
     // Barras de etiquetas: mismo aspecto en todas las paletas (css/modos-ajustes.css)
     if (/\.(sv-filtros|secnav)\b/.test(n.sel)) continue;
+    // «Volver arriba»: mismo botón oscuro en todas las paletas (B1-06)
+    if (/\.subir\b/.test(n.sel)) continue;
     const osc = ZONA_OSC.test(' ' + n.sel);
     const decl = [];
     let fondoRelleno = false;

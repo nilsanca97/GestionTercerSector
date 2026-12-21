@@ -14,12 +14,9 @@ a:hover{color:var(--mag)}
 ::selection{background:var(--magsolid);color:#fff}
 
 /* Botones: rosa con texto negro (como «Colabora» en Conecta+), secundario en línea */
-.b-lima,.skip,.mnav-cta,.hp-btn{background:var(--mag);color:var(--foot)}
-.b-lima:hover,.hp-btn:hover{background:#f585dc;color:var(--foot)}
-.b-osc{background:transparent;color:var(--ink);border:1px solid rgba(248,241,246,.3)}
-.b-osc:hover{background:var(--ink);color:var(--foot);border-color:var(--ink)}
-.b-lin{color:var(--ink);border-color:rgba(248,241,246,.3)}
-.b-lin:hover{background:var(--ink);color:var(--foot)}
+.skip,.mnav-cta,.hp-btn{background:var(--mag);color:var(--foot)}
+.hp-btn:hover{background:#f585dc;color:var(--foot)}
+/* Los botones .btn (principal, secundario y enlace) se definen una sola vez en css/componentes.css (B1-02, 2026-12-21) */
 .ic:hover{color:var(--foot)}
 
 /* Barra del HUB, cabecera, menús */
@@ -132,9 +129,8 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 /* Magentas de Conecta+ (#CE0BA5 relleno, #A5088A borde y hover, #F2C2E9 texto pequeño sobre oscuro)
    y contraste de secciones: oscuras, claras y una magenta (Sergi Pique - 2026-11-23) */
 :root{--magsolid:#CE0BA5;--magdeep:#A5088A;--magpale:#F2C2E9}
-.b-lima,.mnav-cta,.hp-btn,.skip{background:var(--magsolid);color:#fff}
-.b-lima:hover,.hp-btn:hover,.mnav-cta:hover{background:var(--magdeep);color:#fff}
-.b-osc:hover,.b-lin:hover{border-color:var(--magdeep)}
+.mnav-cta,.hp-btn,.skip{background:var(--magsolid);color:#fff}
+.hp-btn:hover,.mnav-cta:hover{background:var(--magdeep);color:#fff}
 .hp-news button,.hp-soc:hover,.hp-up:hover .hp-arr,.cm:hover .ar,a.card:hover .go,.ic:hover{background:var(--magsolid);color:#fff;border-color:var(--magsolid)}
 .eb,.dark .eb,.tex .eb,.hx-eb{color:var(--magpale)}
 .eb::before{background:var(--magsolid);box-shadow:0 0 0 3px rgba(206,11,165,.25)}
@@ -150,8 +146,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 :is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .card{background:#fff;border-color:rgba(29,20,27,.08)}
 :is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) a.card:hover{background:#1D141B;color:#F8F1F6}
 :is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) a.card:hover p{color:rgba(248,241,246,.7)}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .b-osc{color:#1D141B;border-color:rgba(29,20,27,.3)}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .b-osc:hover{background:#1D141B;color:#fff}
 :is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .chip.on,:is(.sec.white) .chip[aria-pressed="true"]{background:#1D141B;color:#fff}
 :is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .form :is(input,select,textarea),.sec.white .radios span{background:#fff;border-color:rgba(29,20,27,.16);color:#1D141B}
 :is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) :is(.h2 em,.mi-txt em,.manifest em,.cm-t em){color:var(--magsolid)}
@@ -171,8 +165,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .home .nl-f label,.home .nl-f p{color:rgba(255,255,255,.85)}
 .home .nl-f input{background:rgba(13,10,13,.18);border-color:rgba(255,255,255,.35);color:#fff}
 .home .nl-f input::placeholder{color:rgba(255,255,255,.7)}
-.home .nl .b-lima{background:#0D0A0D;color:#fff}
-.home .nl .b-lima:hover{background:#1D141B}
 .sec.mag{background:var(--magsolid)}
 
 /* Más fondos para contrastar secciones: foto en duotono, ciruela con rejilla y malla de luz (Sergi Pique - 2026-11-23) */
@@ -232,8 +224,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .home .nl-f label,.home .nl-f p{color:rgba(248,241,246,.72)}
 .home .nl-f input{background:rgba(248,241,246,.06);border-color:rgba(248,241,246,.22);color:#fff}
 .home .nl-f input::placeholder{color:rgba(248,241,246,.5)}
-.home .nl .b-lima{background:var(--magsolid);color:#fff}
-.home .nl .b-lima:hover{background:var(--magdeep)}
 
 /* Órbita animada: anillos que giran, núcleo que late, pulsos por las líneas y recorrido automático (Sergi Pique - 2026-11-23) */
 .orbit .orb-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -275,8 +265,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .home .nl-f p{color:rgba(29,20,27,.68)}
 .home .nl-f input{background:#fff;border-color:rgba(29,20,27,.18);color:#1D141B}
 .home .nl-f input::placeholder{color:rgba(29,20,27,.45)}
-.home .nl .b-lima{background:#CE0BA5;color:#fff}
-.home .nl .b-lima:hover{background:#A5088A}
 
 /* Pie en ciruela con brillo magenta (el tono que tenía antes el boletín), con el circuito encima (Sergi Pique - 2026-11-24) */
 .hp{background:#1A0C18}
@@ -313,18 +301,14 @@ section:has(> #grupos) .row-l:hover .pill{background:rgba(255,255,255,.2);color:
 /* Bloque magenta: cursiva y botón visibles sobre el magenta */
 .sec.mag .h2,.sec.mag{color:#fff}
 .sec.mag .h2 em{color:#C4F21D}
-.sec.mag .b-lima{background:#0D0A0D;color:#fff}
-.sec.mag .b-lima:hover{background:#1D141B;color:#fff}
 
 /* Club: tarjeta de la cuota en magenta con letra blanca (antes salía blanco sobre blanco) (Sergi Pique - 2026-11-24) */
 #modalidades .card[style*="var(--ink)"]{background:#CE0BA5 !important;border-color:#CE0BA5 !important;color:#fff !important;box-shadow:0 30px 70px -30px rgba(206,11,165,.6)}
-#modalidades .card[style*="var(--ink)"] *{color:#fff}
+#modalidades .card[style*="var(--ink)"] :not(.btn,.btn *){color:#fff}
 #modalidades .card[style*="var(--ink)"] p,#modalidades .card[style*="var(--ink)"] li{color:rgba(255,255,255,.88)}
 #modalidades .card[style*="var(--ink)"] .eb{color:#fff}
 #modalidades .card[style*="var(--ink)"] .eb::before{background:#C4F21D;box-shadow:0 0 0 3px rgba(196,242,29,.3)}
 #modalidades .card[style*="var(--ink)"] li::before{background:#C4F21D;box-shadow:0 0 0 4px rgba(196,242,29,.25)}
-#modalidades .card[style*="var(--ink)"] .b-lima{background:#0D0A0D;color:#fff}
-#modalidades .card[style*="var(--ink)"] .b-lima:hover{background:#1D141B}
 
 /* Únete al Club: formulario sobre hueso, sin foto detrás */
 #unete{--ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.7);--line:rgba(29,20,27,.14);--mag:#CE0BA5;background:#EEEAE2 !important;color:#1D141B;color-scheme:light}
@@ -334,7 +318,6 @@ section:has(> #grupos) .row-l:hover .pill{background:rgba(255,255,255,.2);color:
 #unete .p{color:rgba(29,20,27,.72)}
 #unete .form label,#unete label{color:#1D141B}
 #unete .form :is(input,select,textarea){background:#fff;border-color:rgba(29,20,27,.18);color:#1D141B}
-#unete .b-lima{background:#CE0BA5;color:#fff}
 
 /* Página Programas: un bloque por programa, alternando oscuro y hueso; las anclas no quedan bajo la cabecera (Sergi Pique - 2026-11-24) */
 html{scroll-behavior:smooth}
@@ -344,7 +327,7 @@ html{scroll-behavior:smooth}
 .pg-dark{background:radial-gradient(55% 70% at 85% 30%,rgba(206,11,165,.16),rgba(0,0,0,0) 70%),#0D0A0D;color:#F8F1F6}
 .pg-light{--ink:#1D141B;--ink2:#1D141B;--soft:rgba(29,20,27,.72);--line:rgba(29,20,27,.14);background:#EEEAE2;color:#1D141B}
 .pg-light .h2{color:#1D141B}.pg-light .eb{color:#A5088A}
-.pg-light .b-lin{color:#1D141B;border-color:rgba(29,20,27,.3)}.pg-light .b-lin:hover{background:#1D141B;color:#fff}
+
 .pg-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .pg-rev .pg-img{order:2}
 .pg-img{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;max-height:calc(100svh - 200px)}
@@ -364,9 +347,6 @@ html{scroll-behavior:smooth}
 #descargas .h2{color:#1D141B}#descargas .h2 em{color:#CE0BA5}#descargas .eb{color:#A5088A}
 #descargas .card{background:#F7F4EE;border-color:rgba(29,20,27,.08);color:#1D141B}
 #descargas .card p{color:rgba(29,20,27,.72)}
-#descargas .b-lin,#descargas .btn{color:#1D141B;border-color:rgba(29,20,27,.3)}
-#descargas .b-lin:hover{background:#1D141B;color:#fff}
-#descargas a:not(.btn){color:#A5088A}
 
 /* Barra de secciones en páginas únicas (Recursos, Conócenos): fija bajo la cabecera, marca la sección activa (Sergi Pique - 2026-11-24) */
 .secnav{position:sticky;top:78px;z-index:50;background:rgba(238,234,226,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,20,27,.1)}
@@ -422,7 +402,7 @@ html{scroll-behavior:smooth}
 .fx-chk{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .fx-chk li{position:relative;padding-left:28px;font-size:15px;line-height:1.5;color:var(--soft)}
 .fx-chk li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#CE0BA5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
-.fx-more{margin-top:auto;padding-top:10px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.fx-more{margin-top:auto;padding-top:10px;align-self:flex-start}
 .fx-g3>.fx-card:nth-child(3n+2){transition-delay:.08s}.fx-g3>.fx-card:nth-child(3n){transition-delay:.16s}
 .fx-g2>.fx-card:nth-child(2n){transition-delay:.08s}
 .fx-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
@@ -486,8 +466,6 @@ html{scroll-behavior:smooth}
 @media (max-width:640px){#solicitud .form{padding:22px}.pp-paso{grid-template-columns:48px 1fr;padding:18px}.pp-n{font-size:34px}}
 .pp-club{display:inline-flex !important;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;text-decoration:none;font:500 14px 'Archivo Expanded',sans-serif}
 /* Presupuesto: el bloque «¿Solo es una duda?» pasa a claro para contrastar con el pie magenta (Sergi Pique - 2026-11-24) */
-.pp-duda .b-lin{color:#1D141B;border-color:rgba(29,20,27,.3);background:transparent}
-.pp-duda .b-lin:hover{background:#1D141B;color:#fff;border-color:#1D141B}
 /* Sin barra del HUB por ahora: Área de usuario pasa a la cabecera y los portales al pie. Cabecera más ancha para llevar los logos a la izquierda (Sergi Pique - 2026-11-24) */
 :root{--hub:0px}
 .hd{--hdtop:0px}
@@ -500,7 +478,6 @@ html{scroll-behavior:smooth}
 .row-l:hover .n,.row-l:focus-visible .n,section:has(> #grupos) .row-l:hover .n{color:#fff !important}
 :is(.sec.white,.hm-need,.pg-idx,section:has(> #grupos)) .row-l .n{color:#A5088A}
 a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
-#descargas .b-osc:hover,.fx-l .b-osc:hover,.fx-p .b-osc:hover{background:#1D141B;color:#fff;border-color:#1D141B}
 .ticker li{color:rgba(29,20,27,.7)}
 .ticker li b{color:#1D141B}
 #modalidades .card[style*="var(--ink)"] :is(.eb,p,li,span,small){color:#fff !important}
@@ -553,8 +530,8 @@ a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
 .fx-nota a{transition:color .2s,text-decoration-color .2s;text-decoration-thickness:1px}
 .fx-nota a:hover{color:var(--magsolid,#CE0BA5);text-decoration-thickness:2px}
 .fx-d .fx-nota a:hover{color:#F062D2}
-.card>a[target]{transition:opacity .2s,letter-spacing .25s}
-.card>a[target]:hover{text-decoration:underline !important;text-underline-offset:4px}
+.card>a[target]:not(.btn):not(.b-txt){transition:opacity .2s,letter-spacing .25s}
+.card>a[target]:not(.btn):not(.b-txt):hover{text-decoration:underline !important;text-underline-offset:4px}
 .faq summary{transition:color .2s}
 .faq summary:hover{color:var(--magsolid,#CE0BA5)}
 .faq summary:hover::after{transform:rotate(90deg)}
