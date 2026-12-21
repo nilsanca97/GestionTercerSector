@@ -84,7 +84,7 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .ticker li b{color:var(--ink)}
 .ticker li::after{background:var(--mag)}
 .rail .pc{color:var(--ink)}
-.rail .pc .tg,.hm-prog .tg,.hm-news .tg{background:rgba(13,10,13,.7);color:var(--ink)}
+.hm-prog .tg,.hm-news .tg{background:rgba(13,10,13,.7);color:var(--ink)}
 .dragc{background:var(--mag);color:var(--foot)}
 .orbit .core{background:var(--surface);box-shadow:0 0 80px rgba(206,11,165,.18)}
 .orbit .nd{color:var(--ink)}

@@ -213,7 +213,6 @@ div.row-l:hover{color:var(--ink)}div.row-l:hover p{color:var(--soft)}
 .rail.drag{scroll-snap-type:none}
 .rail .pc{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink)}
 .rail .pc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;transition:transform .6s var(--ease)}
-.rail .pc .tg{position:absolute;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(241,245,238,.9);font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .rail .pc h3{margin:0;font:400 24px/1.15 var(--display);letter-spacing:-.02em}
 .dragc{position:fixed;left:0;top:0;z-index:80;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--mag);color:#fff;display:flex;align-items:center;justify-content:center;font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transform:scale(0);transition:transform .25s var(--ease)}
 .dragc.on{transform:scale(1)}
