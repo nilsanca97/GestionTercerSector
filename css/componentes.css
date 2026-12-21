@@ -70,3 +70,20 @@ a.card:hover{color:inherit;border-color:var(--magsolid,#CE0BA5)}
 .pgc-b .etq-sup{margin-bottom:10px}
 .rail .pc .etq{position:absolute;z-index:1;margin:14px}
 @media (prefers-reduced-motion:reduce){.etq-abierto::before{animation:none}}
+
+/* ---------- 4. Nada importante depende del hover (B1-10) ----------
+   El hover solo decora. Lo que se lee al pasar el ratón tiene que verse también en una pantalla táctil:
+   - texto corto: se muestra siempre con @media (hover:none) (p. ej. la descripción de .pgc en la Home);
+   - texto largo o varios elementos: acordeón .acord con <details>/<summary>; es el mismo componente que las
+     preguntas frecuentes (.faq), definido en css/base.css. WordPress: bloque Detalles (core/details).
+   - los textos que piden «pasa el cursor» llevan data-tactil con la versión para pantallas táctiles (js/gts.js).
+   Órbita de tipos de entidad (Home y Conócenos): por debajo de 720 px el círculo no cabe y queda la lista;
+   js/gts.js crea con los mismos datos (data-d de cada tipo) un acordeón .orbit-acord que sustituye a la lista. */
+.orbit-acord{display:none}
+.orbit-acord summary{font-size:16px;padding:18px 0}
+.orbit-acord .orbit-solo{display:block;padding:18px 0;border-top:1px solid var(--line);font:500 16px/1.4 'Archivo Expanded',sans-serif}
+@media (max-width:720px){
+  .orbit:has(+ .orbit-acord) .nd{display:none}
+  .orbit:has(+ .orbit-acord){margin:0 !important}
+  .orbit-acord{display:block;margin-top:24px}
+}

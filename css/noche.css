@@ -53,7 +53,7 @@ a:hover{color:var(--mag)}
 .eb::before,.dark .eb::before,.ph .eb::before,.nl .eb::before{background:var(--mag);box-shadow:0 0 0 3px rgba(240,98,210,.18)}
 .dark .eb,.tex .eb{color:var(--soft)}
 .h2,.row-l h3,.card h3,.mi-txt,.mi-pil h3,.st-n,.club-p b,.sd-l h3{color:var(--ink)}
-.p,.card p,.row-l p,.faq details p,.stat span,.mi-pil p:last-child,.mi-pil .n,.st-l,.club-p span,.sd-l p,.hm-prog .pc p,.hm-news time,.mi-side p:last-child,.orbit .core span{color:var(--soft)}
+.p,.card p,.row-l p,:is(.faq,.acord) details p,.stat span,.mi-pil p:last-child,.mi-pil .n,.st-l,.club-p span,.sd-l p,.hm-prog .pc p,.hm-news time,.mi-side p:last-child,.orbit .core span{color:var(--soft)}
 .num,.dark .num,.tex .num,.sec.tex .num{color:var(--mag)}
 .todo{color:var(--mag);background:rgba(240,98,210,.1)}
 
@@ -70,7 +70,7 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .form input,.form select,.form textarea,.radios span{background:rgba(248,241,246,.04);border-color:rgba(248,241,246,.16);color:var(--ink)}
 .form input::placeholder,.form textarea::placeholder{color:var(--dim)}
 .radios input:checked+span{background:var(--ink);color:var(--foot);border-color:var(--ink)}
-.faq details,.faq details:last-child,.stat{border-color:var(--line)}
+:is(.faq,.acord) details,:is(.faq,.acord) details:last-child,.stat{border-color:var(--line)}
 
 /* Filas: relleno magenta al pasar */
 .rows,.row-l,.row-l .ar{border-color:var(--line)}
@@ -521,13 +521,13 @@ html{scroll-behavior:smooth}
 .fx-d .fx-nota a:hover{color:#F062D2}
 .card>a[target]:not(.btn):not(.b-txt){transition:opacity .2s,letter-spacing .25s}
 .card>a[target]:not(.btn):not(.b-txt):hover{text-decoration:underline !important;text-underline-offset:4px}
-.faq summary{transition:color .2s}
-.faq summary:hover{color:var(--magsolid,#CE0BA5)}
-.faq summary:hover::after{transform:rotate(90deg)}
-.faq details[open] summary:hover::after{transform:rotate(45deg)}
+:is(.faq,.acord) summary{transition:color .2s}
+:is(.faq,.acord) summary:hover{color:var(--magsolid,#CE0BA5)}
+:is(.faq,.acord) summary:hover::after{transform:rotate(90deg)}
+:is(.faq,.acord) details[open] summary:hover::after{transform:rotate(45deg)}
 a.pp-club{transition:transform .25s var(--ease,ease),box-shadow .25s}
 a.pp-club:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(29,20,27,.7)}
-@media (prefers-reduced-motion:reduce){.hp-news button:hover,a.pp-club:hover{transform:none}.faq summary:hover::after{transform:none}}
+@media (prefers-reduced-motion:reduce){.hp-news button:hover,a.pp-club:hover{transform:none}:is(.faq,.acord) summary:hover::after{transform:none}}
 /* Botón de cabecera sin repetir: si el hero de la página ya lleva la llamada al autodiagnóstico, el de la barra aparece al bajar; en la propia ficha del autodiagnóstico no se muestra (B1-08, 2026-12-21) */
 .hd .w>a.hd-cta{transition:opacity .35s,visibility .35s,transform .35s var(--ease,ease)}
 body:has(.hx-acts a[href*="autodiagnostico"],.phx-foot a[href*="autodiagnostico"]) .hd:not(.flo) .w>a.hd-cta{opacity:0;visibility:hidden;transform:translateY(-6px)}
