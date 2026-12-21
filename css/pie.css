@@ -85,3 +85,8 @@ a.hp-sello:hover{background:var(--magsolid,#CE0BA5);border-color:var(--magsolid,
 a.hp-sello:hover svg{opacity:1;transform:translateY(1px)}
 a.hp-sello:focus-visible{outline:2px solid var(--magsolid,#CE0BA5);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){a.hp-sello,a.hp-sello svg{transition:none}a.hp-sello:hover,a.hp-sello:hover svg{transform:none}}
+
+/* «Un portal de Fundación Conecta+» en el pie (venía de css/noche.css; lo cargan todas las páginas, B1-11, 2026-12-21) */
+.hp-cx{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:8px 14px 8px 14px;border-radius:999px;background:#1D141B;text-decoration:none}
+.hp-cx span{font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,241,246,.7)}
+.hp-cx img{height:20px;width:auto;display:block}

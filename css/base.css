@@ -357,3 +357,20 @@ p,.list li,.fx-chk li,.cn-chk li,blockquote{font-family:var(--text)}
 img.img-borde{object-view-box:inset(2.2% 0 0 0.8%);object-fit:cover}
 /* Móvil: los títulos con tamaño fijo en línea (56 px) hacían salir palabras largas como «autodiagnóstico» por la derecha y aparecía scroll lateral (Sergi Pique - 2026-12-07) */
 @media (max-width:600px){.h2[style*="font-size"]{font-size:clamp(30px,9.5vw,44px) !important}.h1,.h2,h1,h2{overflow-wrap:break-word;hyphens:auto}}
+
+/* Navegación durante el scroll (B1-06, 2026-12-21). Patrón común:
+   1) la cabecera se ve en el hero, se oculta al bajar y vuelve al subir (js/gts.js);
+   2) las barras secundarias (.secnav en Conócenos, Recursos y Contacta; filtros de Servicios) se quedan fijas arriba,
+      debajo de la cabecera o pegadas al borde cuando la cabecera se oculta, y en móvil ocupan una sola fila deslizable;
+   3) el botón «Volver arriba» aparece pasada pantalla y media de scroll. */
+@media (max-width:900px){
+  .sv-filtros .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:12px !important;padding-bottom:12px !important}
+  .sv-filtros .chips::-webkit-scrollbar{display:none}
+  .sv-filtros .chip{flex:none}
+}
+/* html[data-paleta] a.subir: más específico que el color de enlace de cada paleta (css/modos.css) */
+html[data-paleta] a.subir{position:fixed;right:clamp(16px,2.4vw,28px);bottom:var(--subir-y,84px);z-index:60;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(13,10,13,.86);border:1px solid rgba(248,241,246,.18);color:#F8F1F6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 30px -16px rgba(0,0,0,.6);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .35s cubic-bezier(.16,1,.3,1),visibility .3s,background .25s}
+html[data-paleta] a.subir.on{opacity:1;visibility:visible;transform:none}
+html[data-paleta] a.subir:hover{background:#CE0BA5;color:#fff}
+.subir:focus-visible{outline:2px solid #C4F21D;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.subir{transition:none}}

@@ -691,7 +691,8 @@
   });
 })();
 
-/* Selector «Modo»: paletas de color. El <head> ya pone data-paleta antes de pintar (desde ?paleta= o localStorage);
+/* Selector «Modo»: paletas de color. El <head> ya pone data-paleta antes de pintar (desde ?paleta= o localStorage;
+   si no hay elección guardada, según el dispositivo: claro → Papel, oscuro → Gestión Tercer Sector, con data-modo="auto");
    aquí se monta el desplegable en la cabecera y las muestras al pie del menú móvil. Los colores de cada paleta
    están en css/modos.css (generado con tools/paletas.mjs) y css/modos-ajustes.css (2026-12-02) */
 (function () {
@@ -708,6 +709,11 @@
     { id: 'magenta', grupo: 'Claros', nombre: 'Magenta suave', desc: 'Blanco con tintes magenta y acentos lima.', c: ['#FFFFFF', '#1E1620', '#CE0BA5', '#FBEEF8'] }
   ];
   var porId = function (id) { return PALETAS.filter(function (p) { return p.id === id; })[0] || PALETAS[0]; };
+  // Automático (B1-07, 2026-12-21): sigue prefers-color-scheme del dispositivo mientras no se elija una paleta
+  var CLARO = 'papel', OSCURO = 'gts';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  var delSistema = function () { return mq && mq.matches ? CLARO : OSCURO; };
+  var auto = root.getAttribute('data-modo') === 'auto';
 
   // Botón y desplegable en la cabecera, junto al área de usuario
   var box = document.createElement('div');
@@ -720,14 +726,17 @@
   var btn = box.querySelector('.modo-btn'), menu = box.querySelector('.modo-menu'), items = [], mms = [];
 
   var pon = function (id, guardar) {
-    var p = porId(id);
+    if (guardar) { auto = id === 'auto'; }
+    if (id === 'auto') { id = delSistema(); }
+    var p = porId(id), sel = auto ? 'auto' : p.id;
     root.setAttribute('data-paleta', p.id);
-    items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.paleta === p.id ? 'true' : 'false'); });
-    mms.forEach(function (b) { var on = b.dataset.paleta === p.id; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    if (auto) { root.setAttribute('data-modo', 'auto'); } else { root.removeAttribute('data-modo'); }
+    items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.paleta === sel ? 'true' : 'false'); });
+    mms.forEach(function (b) { var on = b.dataset.paleta === sel; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     var sw = btn.querySelectorAll('.modo-sw i');
     sw[0].style.background = p.c[0]; sw[1].style.background = p.c[2]; sw[2].style.background = p.c[3];
-    btn.setAttribute('aria-label', 'Modo de color: ' + p.nombre + '. Cambiar paleta');
-    if (guardar) { try { localStorage.setItem('gts-paleta', p.id); } catch (e) {} }
+    btn.setAttribute('aria-label', 'Modo de color: ' + (auto ? 'automático, ' : '') + p.nombre + '. Cambiar paleta');
+    if (guardar) { try { if (auto) { localStorage.removeItem('gts-paleta'); } else { localStorage.setItem('gts-paleta', p.id); } } catch (e) {} }
     document.dispatchEvent(new CustomEvent('gts:paleta', { detail: { id: p.id } }));
   };
   var abre = function () {
@@ -740,6 +749,14 @@
     box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
     if (foco) { btn.focus(); }
   };
+
+  var bAuto = document.createElement('button');
+  bAuto.type = 'button'; bAuto.className = 'modo-item'; bAuto.tabIndex = -1; bAuto.dataset.paleta = 'auto';
+  bAuto.setAttribute('role', 'menuitemradio'); bAuto.setAttribute('aria-checked', 'false');
+  bAuto.innerHTML = '<span class="modo-tile modo-tile-auto" aria-hidden="true"><span style="background:#0D0A0D"></span><span style="background:#F7F6EF"></span></span>' +
+    '<span><b>Automático</b><small>Claro u oscuro según tu dispositivo (Papel o Gestión Tercer Sector).</small></span><span class="modo-ok" aria-hidden="true">✓</span>';
+  bAuto.addEventListener('click', function () { pon('auto', true); cierra(true); });
+  menu.appendChild(bAuto); items.push(bAuto);
 
   ['Oscuros', 'Claros'].forEach(function (g) {
     var h = document.createElement('div');
@@ -763,6 +780,12 @@
     fila.className = 'mnav-modo';
     fila.innerHTML = '<span id="mnavModoLbl">Modo</span><div role="radiogroup" aria-labelledby="mnavModoLbl"></div>';
     var grupo = fila.querySelector('div');
+    var sa = document.createElement('button');
+    sa.type = 'button'; sa.className = 'mm-sw mm-sw-auto'; sa.dataset.paleta = 'auto';
+    sa.setAttribute('role', 'radio'); sa.setAttribute('aria-checked', 'false'); sa.setAttribute('aria-label', 'Automático, según el dispositivo');
+    sa.innerHTML = '<span aria-hidden="true" style="background:linear-gradient(135deg,#0D0A0D 50%,#F7F6EF 50%)"></span>';
+    sa.addEventListener('click', function () { pon('auto', true); });
+    grupo.appendChild(sa); mms.push(sa);
     PALETAS.forEach(function (p) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'mm-sw'; b.dataset.paleta = p.id;
@@ -793,4 +816,27 @@
   });
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) { cierra(false); } });
   pon(root.getAttribute('data-paleta') || 'gts', false);
+  // Si el dispositivo cambia de claro a oscuro (o al revés) con la página abierta, el modo automático lo sigue
+  if (mq) {
+    var cambia = function () { if (auto) { pon('auto', false); } };
+    if (mq.addEventListener) { mq.addEventListener('change', cambia); } else if (mq.addListener) { mq.addListener(cambia); }
+  }
+})();
+
+/* Botón «Volver arriba» (B1-06, 2026-12-21): está en el pie (parciales/pie.html) y enlaza a «#» (sin JS también sube); aparece pasada pantalla y media de scroll */
+(function () {
+  'use strict';
+  var b = document.querySelector('.subir');
+  if (!b) { return; }
+  var onS = function () { b.classList.toggle('on', (window.scrollY || 0) > window.innerHeight * 1.5); };
+  onS();
+  window.addEventListener('scroll', onS, { passive: true });
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: quiet ? 'auto' : 'smooth' });
+    var skip = document.querySelector('.skip');
+    // Con teclado, el foco vuelve al principio de la página (el enlace «Saltar al contenido»)
+    if (skip && e.detail === 0) { skip.focus({ preventScroll: true }); }
+  });
 })();

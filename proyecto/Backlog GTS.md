@@ -1,6 +1,6 @@
 # Backlog · Revisión de la maqueta de Gestión Tercer Sector
 
-Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+Actualizado: 21/12/2026 (bloque 1a: cabecera) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
 
 **Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
 **Estado:** Pendiente · En curso · Hecho · Bloqueado
@@ -37,13 +37,13 @@ Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gesti
 | B1-02 | Unificar botones (p. ej. «Ver los servicios» en Home y «Más miembros del equipo» en Conócenos; botones de Recursos y la app de registro horario) | Todas | Alta | M | B1-01 | Pendiente |
 | B1-03 | Unificar el hover de tarjetas: un solo comportamiento (con o sin imagen) en Home, Servicios, Programas y Recursos | Todas | Alta | M | B1-01 | Pendiente |
 | B1-04 | Banda de datos única: mismo componente y misma posición en todas las páginas interiores (hoy varía o falta en Programas y Contacta) | Interiores | Media | M | B1-01 | Pendiente |
-| B1-05 | Submenús de Servicios y Programas con el mismo aspecto | Cabecera | Alta | S | — | Pendiente |
-| B1-06 | Navegación en móvil durante el scroll: comportamiento de la navbar principal y las secundarias, botón «volver arriba» | Todas | Alta | M | — | Pendiente |
-| B1-07 | Modo claro/oscuro según las preferencias del dispositivo (`prefers-color-scheme`) | Todas | Media | S | — | Pendiente |
-| B1-08 | Botón de cabecera: sustituir «Pide presupuesto» por el autodiagnóstico en todas las páginas | Cabecera | Alta | S | B0-05 | Pendiente |
+| B1-05 | Submenús de Servicios y Programas con el mismo aspecto | Cabecera | Alta | S | — | Hecho |
+| B1-06 | Navegación en móvil durante el scroll: comportamiento de la navbar principal y las secundarias, botón «volver arriba» | Todas | Alta | M | — | Hecho |
+| B1-07 | Modo claro/oscuro según las preferencias del dispositivo (`prefers-color-scheme`) | Todas | Media | S | — | Hecho |
+| B1-08 | Botón de cabecera: sustituir «Pide presupuesto» por el autodiagnóstico en todas las páginas | Cabecera | Alta | S | B0-05 | Hecho |
 | B1-09 | Componente de etiqueta de estado («Gratuito», «Inscripciones abiertas», «2027») | Común | Media | S | B1-01 | Pendiente |
 | B1-10 | Contenido que solo aparece con hover → visible o en acordeón al tocar en móvil (patrón común) | Común | Alta | S | — | Pendiente |
-| B1-11 | Valorar sacar la cabecera y el pie a un único archivo incluido (hoy están copiados en unos 30 HTML) | Todas | Media | M | — | Pendiente |
+| B1-11 | Valorar sacar la cabecera y el pie a un único archivo incluido (hoy están copiados en unos 30 HTML) | Todas | Media | M | — | Hecho |
 
 ## Bloque 2 · Quick wins
 
@@ -58,7 +58,7 @@ Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gesti
 | B2-07 | Botones de secciones internas duplicados en Conócenos | Conócenos | Media | S | Hecho |
 | B2-08 | Pie de foto: «para entidades del tercer sector y la economía social» en lugar de «sin ánimo de lucro» | index | Media | S | Hecho |
 | B2-09 | Añadir Club Gestión a la botonera de Recursos (hoy solo se enlaza en el pie) | Recursos | Media | S | Hecho |
-| B2-10 | Unificar el público en los textos: «sin ánimo de lucro» / «no lucrativas» → «entidades del tercer sector y la economía social» (unas 25 apariciones en 16 páginas: fichas de servicio y programa, Conócenos, Recursos, Club Gestión). Revisar antes los casos en que «sin ánimo de lucro» sea un requisito legal (Kit Digital, seguros) | Varias | Media | S | Pendiente |
+| B2-10 | Unificar el público en los textos: «sin ánimo de lucro» / «no lucrativas» → «entidades del tercer sector y la economía social» (unas 25 apariciones en 16 páginas: fichas de servicio y programa, Conócenos, Recursos, Club Gestión). Revisar antes los casos en que «sin ánimo de lucro» sea un requisito legal (Kit Digital, seguros) | Varias | Media | S | Hecho |
 
 ## Bloque 3 · Home
 
@@ -107,6 +107,7 @@ Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gesti
 | WP-02 | Definir el modelo de contenido: tipos «Servicio» y «Programa» con los campos de las plantillas B4 | Pendiente |
 | WP-03 | Pasar los componentes del sistema de diseño a bloques o patrones | Pendiente |
 | WP-04 | Plan de migración de contenidos y redirecciones desde las URL actuales | Pendiente |
+| WP-05 | Deuda de la maqueta: `parciales/cabecera.html` y `parciales/pie.html` pasan a las plantillas header y footer del tema; los enlaces del menú y de los desplegables, hoy escritos a mano, salen de los menús de WordPress y del listado de Servicios y Programas | Pendiente |
 
 ---
 
@@ -130,3 +131,10 @@ Actualizado: 21/12/2026 (bloque 0) · Fuente: «Revisión de la maqueta de Gesti
 | 21/12/2026 | Contador de la Home: cuatro cifras, «30+ años», entidades acompañadas en su digitalización en 2026, personas formadas en 2026 y autodiagnósticos realizados en 2026. Las cifras de Kit Digital y Sherpas Digitales van en su propia ficha. Mientras no llegue el dato: [PENDIENTE: cifra] | B0-02, B3-06 |
 | 21/12/2026 | Programas 2027: DigitalizaciONG, CiudadanIA y Sherpas Digitales. Espacio Ágil no sigue. Puerto Cero, InnovACCIÓN y Espacio Ágil pasan a una sección «Programas anteriores» al final de Programas, con tarjetas compactas y la etiqueta «Finalizado» | B0-03, B3-08, B5-01, B1-09 |
 | 21/12/2026 | Servicios: de momento siguen los 13 actuales, a la espera del catálogo 2027 del equipo para contrastarlo. Laboratorio Digital y Asesoría Digital para Entidades son servicios gratuitos de DigitalizaciONG: pasan a Servicios con la etiqueta «Gratuito». Servicio de web y redes: sin confirmar | B0-04, B3-07, B3-08, B4-03 |
+| 21/12/2026 | Cabecera, pie y script inicial del modo de color tienen una sola fuente en `parciales/`; `herramientas/parciales.py` los copia en las 29 páginas (entre marcas `<!-- parcial:… -->`) y pone el `aria-current` de cada página; `--comprobar` avisa si alguna copia se ha tocado a mano. Las páginas siguen siendo HTML estático sin compilar. Las fichas de programa y Programas pasan al pie común | B1-11, WP-05 |
+| 21/12/2026 | Botón de cabecera «Haz tu autodiagnóstico» → ficha del autodiagnóstico, también al final del menú móvil. Por debajo de 900 px solo va dentro del menú. Se quita «Pide presupuesto» del desplegable de Servicios. El hero de la Home sigue con «Pide presupuesto» hasta B3-01 | B1-08, B3-01 |
+| 21/12/2026 | Servicios y Programas usan el mismo panel desplegable (tarjeta de entrada y grupos con descripción). Grupos de Programas: Programas 2027 (DigitalizaciONG, Sherpas Digitales), Gratuitos para entidades (Laboratorio Digital, Asesoría Digital), Jornadas e informes (Jornada Pixel, Informe) y Programas anteriores (Espacio Ágil, Puerto Cero, InnovACCIÓN). CiudadanIA se añadirá cuando tenga ficha (B0-03, B4-05) | B1-05, B5-01 |
+| 21/12/2026 | Navegación al hacer scroll: la cabecera se ve en el hero, se oculta al bajar y vuelve al subir; las barras secundarias (.secnav y filtros de Servicios) quedan fijas debajo y en móvil ocupan una sola fila deslizable; botón «Volver arriba» en el pie a partir de pantalla y media | B1-06 |
+| 21/12/2026 | Modo de color automático por defecto: claro del dispositivo → Papel, oscuro → Gestión Tercer Sector. Si la persona elige una paleta, se guarda y manda; la opción «Automático» vuelve a seguir el dispositivo | B1-07 |
+| 21/12/2026 | Público en los textos: «entidades del tercer sector y la economía social». Se mantiene «sin ánimo de lucro» donde no describe a nuestro público: entidades beneficiarias de Kit Digital y Kit Consulting, licencias de TechSoup (Espacio Ágil) y organizaciones colaboradoras de Asesorías municipales. Pendiente de revisar en otro bloque: «asociaciones y fundaciones» en la entrada de Conócenos y de varias páginas | B2-10 |
+| 21/12/2026 | Las fichas de programa no cargan `css/noche.css`, así que el panel del menú y el «Un portal de» del pie pasan a `menu.css` y `pie.css`. Llevar las fichas de programa al mismo sistema de estilos queda para la plantilla de programa | B1-05, B4-04 |
