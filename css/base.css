@@ -346,6 +346,8 @@ p,.list li,.fx-chk li,.cn-chk li,blockquote{font-family:var(--text)}
 img.img-borde{object-view-box:inset(2.2% 0 0 0.8%);object-fit:cover}
 /* Móvil: los títulos con tamaño fijo en línea (56 px) hacían salir palabras largas como «autodiagnóstico» por la derecha y aparecía scroll lateral (Sergi Pique - 2026-12-07) */
 @media (max-width:600px){.h2[style*="font-size"]{font-size:clamp(30px,9.5vw,44px) !important}.h1,.h2,h1,h2{overflow-wrap:break-word;hyphens:auto}}
+/* Titulares largos de cabecera: algo más pequeños en móvil para que no se partan palabras */
+@media (max-width:600px){.phx-h.phx-long{font-size:clamp(28px,8.2vw,36px) !important;hyphens:manual}}
 
 /* Navegación durante el scroll (B1-06, 2026-12-21). Patrón común:
    1) la cabecera se ve en el hero, se oculta al bajar y vuelve al subir (js/gts.js);
@@ -363,3 +365,25 @@ html[data-paleta] a.subir.on{opacity:1;visibility:visible;transform:none}
 html[data-paleta] a.subir:hover{background:#CE0BA5;color:#fff}
 .subir:focus-visible{outline:2px solid #C4F21D;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.subir{transition:none}}
+
+/* ---------- Conócenos: visión (texto que se ilumina al bajar) y sedes con mapa. Vienen de la Home (B3-04, B3-09, 2026-12-22) ---------- */
+.mi-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.mi-side img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin:18px 0 14px}
+.mi-side p:last-child{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
+.mi-txt{margin:0;font:300 clamp(24px,2.7vw,40px)/1.15 var(--display);letter-spacing:-.035em;color:var(--ink2)}
+.mi-txt em{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--mag)}
+.mi-txt .wd{opacity:.16;transition:opacity .35s}
+.mi-txt .wd.on{opacity:1}
+.sd-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:start}
+.sd-map{position:relative;margin-top:36px;aspect-ratio:1.25;border-radius:24px;background:radial-gradient(60% 60% at 50% 50%,rgba(196,242,29,.14),rgba(0,0,0,0) 70%),#12291d;overflow:hidden}
+.sd-map canvas{position:absolute;inset:0;width:100%;height:100%}
+.sd-cap{position:absolute;left:18px;bottom:16px;margin:0;padding:7px 14px;border-radius:999px;background:rgba(241,245,238,.08);border:1px solid rgba(241,245,238,.14);font-size:12px;color:#c9d4cc}
+.sd-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sd-l li{padding:clamp(22px,4vh,34px) 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.sd-l li.on{padding-left:14px}
+.sd-l .n{margin:0 0 8px;font:500 12px 'Archivo Expanded',sans-serif;letter-spacing:.06em;color:var(--mag)}
+.sd-l h3{margin:0 0 8px;font:300 clamp(24px,2.5vw,36px)/1.04 var(--display);letter-spacing:-.04em;color:var(--ink2)}
+.sd-l p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.sd-l a{color:var(--ink2)}
+@media (max-width:1000px){.sd-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.mi-top{grid-template-columns:minmax(0,1fr)}.mi-side img{width:160px}}
