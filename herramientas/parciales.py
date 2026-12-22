@@ -1,4 +1,4 @@
-# Copia la cabecera, el pie, el script de modo de color y la banda de datos desde parciales/ a todas las páginas (B1-11, 2026-12-21)
+# Copia la cabecera, el pie, el script de modo de color, la banda de datos y el aviso desde parciales/ a todas las páginas (B1-11, 2026-12-21)
 #
 #   python3 herramientas/parciales.py             copia los parciales en las páginas
 #   python3 herramientas/parciales.py --comprobar  solo avisa si alguna página no coincide (no escribe nada)
@@ -20,9 +20,9 @@ import glob, hashlib, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 
-PARCIALES = ('modo-inicial', 'cabecera', 'pie', 'banda-datos')
+PARCIALES = ('modo-inicial', 'cabecera', 'pie', 'banda-datos', 'aviso')
 # Parciales que solo llevan algunas páginas: se copian donde están las marcas y no se avisa si faltan
-OPCIONALES = ('banda-datos',)
+OPCIONALES = ('banda-datos', 'aviso')
 EXCLUIDAS = ('arquitectura.html',)
 
 
