@@ -143,3 +143,8 @@ El HTML de la cinta está **copiado a mano en tres páginas** (dos veces cada un
 2. **Foto que sigue al cursor en la Home**: quitarla (recomendado) o ponerla también en Servicios y Programas.
 3. **Banda de datos**: en las seis páginas de sección (recomendado) o también en las fichas de servicio y programa.
 4. **Regenerar `css/modos.css`**: las paletas se generan con `tools/paletas.mjs` y el archivo no se ha regenerado desde los bloques anteriores (le faltan las reglas nuevas de menú, pie y «Volver arriba»). Para quitar las reglas de contexto de los botones hay que regenerarlo; lo haría excluyendo «Volver arriba», que debe verse igual en todas las paletas, y revisando las seis paletas.
+
+## Añadidos en el bloque 3 (22/12/2026)
+
+- **Tarjeta enlace resaltada** (`a.card.fondo-acento`): tarjeta enlace con el fondo de acento y el mismo hover. Una como mucho por grupo. Se usa en «Diagnosticar» (Home).
+- **Aviso** (`.aviso`, `parciales/aviso.html`): banda con texto, enlace y fecha de fin (`data-hasta`). Pasada la fecha no se muestra. En WordPress, tres campos de opciones y un patrón.
