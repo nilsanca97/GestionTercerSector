@@ -304,12 +304,20 @@ html[data-paleta="bosque"] .hm-pil>a{border-right:1px solid var(--line);color:va
 html[data-paleta="bosque"] .hm-pil>a:last-child{border-right:0}
 html[data-paleta="bosque"] .hm-pil .n{color:var(--soft)}
 html[data-paleta="bosque"] .hm-pil .ar{color:var(--mag)}
-html[data-paleta="bosque"] .hm-pil h3{color:var(--ink)}
+html[data-paleta="bosque"] .hm-pil h3{color:inherit}
 html[data-paleta="bosque"] .hm-pil p:last-child{color:var(--soft)}
-html[data-paleta="bosque"] .hm-pil>a:hover h3,html[data-paleta="bosque"] .hm-pil>a:focus-visible h3{color:var(--mag)}
+html[data-paleta="bosque"] .hm-pil:not(:has(>a:focus-visible))>a:first-child,html[data-paleta="bosque"] .hm-pil>a:focus-visible{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="bosque"] .hm-pil:not(:has(>a:focus-visible))>a:first-child :is(.n,.ar,p),html[data-paleta="bosque"] .hm-pil>a:focus-visible :is(.n,.ar,p){color:inherit}
+@media (hover:hover){
+html[data-paleta="bosque"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n){background:transparent;color:var(--ink)}
+html[data-paleta="bosque"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) :is(.n,p){color:var(--soft)}
+html[data-paleta="bosque"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) .n .ar{color:var(--mag)}
+html[data-paleta="bosque"] .hm-pil>a:hover{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="bosque"] .hm-pil>a:hover :is(.n,.n .ar,p){color:inherit}
+}
 @media (max-width:760px){
 html[data-paleta="bosque"] .hm-pil{border-bottom:0}
-html[data-paleta="bosque"] .hm-pil>a,html[data-paleta="bosque"] .hm-pil>a:first-child{border-right:0;border-bottom:1px solid var(--line)}
+html[data-paleta="bosque"] .hm-pil>a{border-right:0;border-bottom:1px solid var(--line)}
 }
 html[data-paleta="bosque"] .st{background:var(--paper);border-bottom:1px solid var(--line)}
 html[data-paleta="bosque"] .st-g>div{border-right:1px solid var(--line)}
@@ -1009,12 +1017,20 @@ html[data-paleta="verde"] .hm-pil>a{border-right:1px solid var(--line);color:var
 html[data-paleta="verde"] .hm-pil>a:last-child{border-right:0}
 html[data-paleta="verde"] .hm-pil .n{color:var(--soft)}
 html[data-paleta="verde"] .hm-pil .ar{color:var(--mag)}
-html[data-paleta="verde"] .hm-pil h3{color:var(--ink)}
+html[data-paleta="verde"] .hm-pil h3{color:inherit}
 html[data-paleta="verde"] .hm-pil p:last-child{color:var(--soft)}
-html[data-paleta="verde"] .hm-pil>a:hover h3,html[data-paleta="verde"] .hm-pil>a:focus-visible h3{color:var(--mag)}
+html[data-paleta="verde"] .hm-pil:not(:has(>a:focus-visible))>a:first-child,html[data-paleta="verde"] .hm-pil>a:focus-visible{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="verde"] .hm-pil:not(:has(>a:focus-visible))>a:first-child :is(.n,.ar,p),html[data-paleta="verde"] .hm-pil>a:focus-visible :is(.n,.ar,p){color:inherit}
+@media (hover:hover){
+html[data-paleta="verde"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n){background:transparent;color:var(--ink)}
+html[data-paleta="verde"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) :is(.n,p){color:var(--soft)}
+html[data-paleta="verde"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) .n .ar{color:var(--mag)}
+html[data-paleta="verde"] .hm-pil>a:hover{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="verde"] .hm-pil>a:hover :is(.n,.n .ar,p){color:inherit}
+}
 @media (max-width:760px){
 html[data-paleta="verde"] .hm-pil{border-bottom:0}
-html[data-paleta="verde"] .hm-pil>a,html[data-paleta="verde"] .hm-pil>a:first-child{border-right:0;border-bottom:1px solid var(--line)}
+html[data-paleta="verde"] .hm-pil>a{border-right:0;border-bottom:1px solid var(--line)}
 }
 html[data-paleta="verde"] .st{background:var(--paper);border-bottom:1px solid var(--line)}
 html[data-paleta="verde"] .st-g>div{border-right:1px solid var(--line)}
@@ -1714,12 +1730,20 @@ html[data-paleta="papel"] .hm-pil>a{border-right:1px solid var(--line);color:var
 html[data-paleta="papel"] .hm-pil>a:last-child{border-right:0}
 html[data-paleta="papel"] .hm-pil .n{color:var(--soft)}
 html[data-paleta="papel"] .hm-pil .ar{color:var(--mag)}
-html[data-paleta="papel"] .hm-pil h3{color:var(--ink)}
+html[data-paleta="papel"] .hm-pil h3{color:inherit}
 html[data-paleta="papel"] .hm-pil p:last-child{color:var(--soft)}
-html[data-paleta="papel"] .hm-pil>a:hover h3,html[data-paleta="papel"] .hm-pil>a:focus-visible h3{color:var(--mag)}
+html[data-paleta="papel"] .hm-pil:not(:has(>a:focus-visible))>a:first-child,html[data-paleta="papel"] .hm-pil>a:focus-visible{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="papel"] .hm-pil:not(:has(>a:focus-visible))>a:first-child :is(.n,.ar,p),html[data-paleta="papel"] .hm-pil>a:focus-visible :is(.n,.ar,p){color:inherit}
+@media (hover:hover){
+html[data-paleta="papel"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n){background:transparent;color:var(--ink)}
+html[data-paleta="papel"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) :is(.n,p){color:var(--soft)}
+html[data-paleta="papel"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) .n .ar{color:var(--mag)}
+html[data-paleta="papel"] .hm-pil>a:hover{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="papel"] .hm-pil>a:hover :is(.n,.n .ar,p){color:inherit}
+}
 @media (max-width:760px){
 html[data-paleta="papel"] .hm-pil{border-bottom:0}
-html[data-paleta="papel"] .hm-pil>a,html[data-paleta="papel"] .hm-pil>a:first-child{border-right:0;border-bottom:1px solid var(--line)}
+html[data-paleta="papel"] .hm-pil>a{border-right:0;border-bottom:1px solid var(--line)}
 }
 html[data-paleta="papel"] .st{background:var(--paper);border-bottom:1px solid var(--line)}
 html[data-paleta="papel"] .st-g>div{border-right:1px solid var(--line)}
@@ -2420,12 +2444,20 @@ html[data-paleta="lima"] .hm-pil>a{border-right:1px solid var(--line);color:var(
 html[data-paleta="lima"] .hm-pil>a:last-child{border-right:0}
 html[data-paleta="lima"] .hm-pil .n{color:var(--soft)}
 html[data-paleta="lima"] .hm-pil .ar{color:var(--mag)}
-html[data-paleta="lima"] .hm-pil h3{color:var(--ink)}
+html[data-paleta="lima"] .hm-pil h3{color:inherit}
 html[data-paleta="lima"] .hm-pil p:last-child{color:var(--soft)}
-html[data-paleta="lima"] .hm-pil>a:hover h3,html[data-paleta="lima"] .hm-pil>a:focus-visible h3{color:var(--mag)}
+html[data-paleta="lima"] .hm-pil:not(:has(>a:focus-visible))>a:first-child,html[data-paleta="lima"] .hm-pil>a:focus-visible{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="lima"] .hm-pil:not(:has(>a:focus-visible))>a:first-child :is(.n,.ar,p),html[data-paleta="lima"] .hm-pil>a:focus-visible :is(.n,.ar,p){color:inherit}
+@media (hover:hover){
+html[data-paleta="lima"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n){background:transparent;color:var(--ink)}
+html[data-paleta="lima"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) :is(.n,p){color:var(--soft)}
+html[data-paleta="lima"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) .n .ar{color:var(--mag)}
+html[data-paleta="lima"] .hm-pil>a:hover{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="lima"] .hm-pil>a:hover :is(.n,.n .ar,p){color:inherit}
+}
 @media (max-width:760px){
 html[data-paleta="lima"] .hm-pil{border-bottom:0}
-html[data-paleta="lima"] .hm-pil>a,html[data-paleta="lima"] .hm-pil>a:first-child{border-right:0;border-bottom:1px solid var(--line)}
+html[data-paleta="lima"] .hm-pil>a{border-right:0;border-bottom:1px solid var(--line)}
 }
 html[data-paleta="lima"] .st{background:var(--paper);border-bottom:1px solid var(--line)}
 html[data-paleta="lima"] .st-g>div{border-right:1px solid var(--line)}
@@ -3126,12 +3158,20 @@ html[data-paleta="magenta"] .hm-pil>a{border-right:1px solid var(--line);color:v
 html[data-paleta="magenta"] .hm-pil>a:last-child{border-right:0}
 html[data-paleta="magenta"] .hm-pil .n{color:var(--soft)}
 html[data-paleta="magenta"] .hm-pil .ar{color:var(--mag)}
-html[data-paleta="magenta"] .hm-pil h3{color:var(--ink)}
+html[data-paleta="magenta"] .hm-pil h3{color:inherit}
 html[data-paleta="magenta"] .hm-pil p:last-child{color:var(--soft)}
-html[data-paleta="magenta"] .hm-pil>a:hover h3,html[data-paleta="magenta"] .hm-pil>a:focus-visible h3{color:var(--mag)}
+html[data-paleta="magenta"] .hm-pil:not(:has(>a:focus-visible))>a:first-child,html[data-paleta="magenta"] .hm-pil>a:focus-visible{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="magenta"] .hm-pil:not(:has(>a:focus-visible))>a:first-child :is(.n,.ar,p),html[data-paleta="magenta"] .hm-pil>a:focus-visible :is(.n,.ar,p){color:inherit}
+@media (hover:hover){
+html[data-paleta="magenta"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n){background:transparent;color:var(--ink)}
+html[data-paleta="magenta"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) :is(.n,p){color:var(--soft)}
+html[data-paleta="magenta"] .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) .n .ar{color:var(--mag)}
+html[data-paleta="magenta"] .hm-pil>a:hover{background:var(--magsolid);color:var(--sobre-acento)}
+html[data-paleta="magenta"] .hm-pil>a:hover :is(.n,.n .ar,p){color:inherit}
+}
 @media (max-width:760px){
 html[data-paleta="magenta"] .hm-pil{border-bottom:0}
-html[data-paleta="magenta"] .hm-pil>a,html[data-paleta="magenta"] .hm-pil>a:first-child{border-right:0;border-bottom:1px solid var(--line)}
+html[data-paleta="magenta"] .hm-pil>a{border-right:0;border-bottom:1px solid var(--line)}
 }
 html[data-paleta="magenta"] .st{background:var(--paper);border-bottom:1px solid var(--line)}
 html[data-paleta="magenta"] .st-g>div{border-right:1px solid var(--line)}
