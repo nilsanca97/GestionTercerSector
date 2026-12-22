@@ -1,4 +1,4 @@
-/* Home · chip de partículas, contadores, foto que sigue a las filas, mapa de sedes y red del boletín (Sergi Pique - 2026-11-23) */
+/* Home · animación del hero y contadores (Sergi Pique - 2026-11-23) */
 (function () {
   'use strict';
   var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,33 +11,8 @@
   var tinte = function (c) { return raizDoc.getAttribute('data-paleta') === 'lima' && (c === '240,98,210' || c === '206,11,165') ? '196,242,29' : c; };
   document.addEventListener('gts:paleta', function () { if (quiet) { window.dispatchEvent(new Event('resize')); } });
 
-  // Utilidad: canvas nítido que se pausa fuera de pantalla
-  function stage(cv, draw, opts) {
-    opts = opts || {};
-    var ctx = cv.getContext('2d'), W = 0, H = 0, raf = 0, vis = true, t0 = 0;
-    var size = function () {
-      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, r.width); H = Math.max(1, r.height);
-      cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      if (opts.resize) { opts.resize(W, H); }
-    };
-    var loop = function (ts) {
-      raf = 0;
-      var dt = t0 ? Math.min(0.05, (ts - t0) / 1000) : 0.016; t0 = ts;
-      draw(ctx, W, H, dt, ts / 1000);
-      if (vis && !quiet) { raf = requestAnimationFrame(loop); }
-    };
-    var go = function () { if (!raf) { t0 = 0; raf = requestAnimationFrame(loop); } };
-    size();
-    if (quiet) { draw(ctx, W, H, 0, 0); }
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) { go(); } }, { rootMargin: '80px' }).observe(cv);
-    } else { go(); }
-    var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (quiet) { draw(ctx, W, H, 0, 0); } else { go(); } }, 150); });
-    return { size: size };
-  }
+  // Canvas nítido que se pausa fuera de pantalla: definido en js/gts.js, lo usa también js/sedes.js
+  var stage = window.gtsLienzo;
 
   // ---------- Hero: el chip se monta partícula a partícula, las esferas (entidades) se conectan y luego se transforma en los iconos de las áreas (Sergi Pique - 2026-11-24) ----------
   var chip = document.getElementById('chip');
@@ -230,97 +205,5 @@
       });
     }, { threshold: 0.5 });
     cnt.forEach(function (el) { cio.observe(el); });
-  }
-
-
-  // ---------- Mapa de sedes en puntos ----------
-  var mapa = document.getElementById('mapa');
-  if (mapa) {
-    var SEDES = JSON.parse(mapa.getAttribute('data-sedes'));
-    var ES = [[-9.3, 43.0], [-8.2, 43.7], [-7.0, 43.55], [-5.8, 43.6], [-4.0, 43.45], [-3.0, 43.4], [-1.8, 43.38], [-1.4, 43.05], [-0.7, 42.8], [0.7, 42.85], [1.7, 42.5], [3.2, 42.4], [3.2, 41.9], [2.2, 41.3], [0.9, 41.0], [0.5, 40.6], [-0.2, 39.7], [-0.3, 39.4], [0.2, 38.8], [-0.5, 38.3], [-0.8, 37.6], [-1.6, 37.3], [-2.1, 36.7], [-3.0, 36.75], [-4.4, 36.7], [-5.3, 36.15], [-5.6, 36.0], [-6.2, 36.5], [-6.4, 36.8], [-7.4, 37.2], [-7.5, 37.6], [-7.0, 38.2], [-7.0, 38.9], [-7.3, 39.4], [-6.9, 40.3], [-6.8, 41.0], [-6.2, 41.6], [-6.7, 41.95], [-8.1, 41.9], [-8.9, 41.9], [-8.9, 42.5]];
-    var BAL = [[2.35, 39.55], [3.0, 39.3], [3.48, 39.7], [3.1, 39.95], [2.4, 39.8]];
-    var K = Math.cos(40 * Math.PI / 180), dots = [], pr, hot = null;
-    var inPoly = function (x, y, poly) {
-      var c = false;
-      for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-        if (((poly[i][1] > y) !== (poly[j][1] > y)) && (x < (poly[j][0] - poly[i][0]) * (y - poly[i][1]) / (poly[j][1] - poly[i][1]) + poly[i][0])) { c = !c; }
-      }
-      return c;
-    };
-    stage(mapa, function (ctx, W, H, dt, t) {
-      ctx.clearRect(0, 0, W, H);
-      dots.forEach(function (d) {
-        var lit = 0;
-        SEDES.forEach(function (s) { var q = Math.hypot(d.x - s.px, d.y - s.py); var w = Math.max(0, 1 - q / (W * 0.16)); var wave = 0.5 + 0.5 * Math.sin(t * 2.2 - q * 0.05); lit = Math.max(lit, w * wave * (hot === s.k ? 1.4 : 0.8)); });
-        ctx.fillStyle = 'rgba(' + (lit > 0.05 ? '240,98,210' : '248,241,246') + ',' + (0.16 + lit * 0.7).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.28); ctx.fill();
-      });
-      var mad = SEDES[0];
-      SEDES.slice(1).forEach(function (s, i) {
-        var mx2 = (mad.px + s.px) / 2, my2 = (mad.py + s.py) / 2 - W * 0.08;
-        ctx.strokeStyle = hot === s.k ? 'rgba(196,242,29,.8)' : 'rgba(196,242,29,.3)'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(mad.px, mad.py); ctx.quadraticCurveTo(mx2, my2, s.px, s.py); ctx.stroke();
-        var f = (t * 0.35 + i / 3) % 1, a = 1 - f;
-        var bx = a * a * mad.px + 2 * a * f * mx2 + f * f * s.px, by = a * a * mad.py + 2 * a * f * my2 + f * f * s.py;
-        ctx.fillStyle = '#c4f21d'; ctx.beginPath(); ctx.arc(bx, by, 2.4, 0, 6.28); ctx.fill();
-      });
-      SEDES.forEach(function (s) {
-        var on = hot === s.k, pulse = (((t * 0.8 + s.lo) % 1) + 1) % 1;
-        ctx.strokeStyle = 'rgba(240,98,210,' + (0.6 * (1 - pulse)) + ')'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(s.px, s.py, 6 + pulse * 18, 0, 6.28); ctx.stroke();
-        ctx.fillStyle = '#f062d2'; ctx.beginPath(); ctx.arc(s.px, s.py, on ? 7 : 5, 0, 6.28); ctx.fill();
-        ctx.font = '600 ' + (W < 420 ? 11 : 13) + 'px "Archivo Expanded", sans-serif';
-        var lbl = s.n, tw = ctx.measureText(lbl).width, lx = s.px + 12, ly = s.py - 12;
-        if (lx + tw + 16 > W) { lx = s.px - tw - 28; }
-        ctx.fillStyle = on ? 'rgba(240,98,210,.95)' : 'rgba(13,10,13,.8)';
-        ctx.beginPath(); if (ctx.roundRect) { ctx.roundRect(lx, ly - 13, tw + 16, 24, 12); } else { ctx.rect(lx, ly - 13, tw + 16, 24); } ctx.fill();
-        ctx.fillStyle = on ? '#080608' : '#f8f1f6'; ctx.fillText(lbl, lx + 8, ly + 4);
-      });
-    }, { resize: function (W, H) {
-      var all = ES.concat(BAL), minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
-      all.forEach(function (p) { var x = p[0] * K, y = -p[1]; minx = Math.min(minx, x); maxx = Math.max(maxx, x); miny = Math.min(miny, y); maxy = Math.max(maxy, y); });
-      var sc = Math.min((W * 0.84) / (maxx - minx), (H * 0.78) / (maxy - miny));
-      var ox = (W - (maxx - minx) * sc) / 2 - minx * sc, oy = (H - (maxy - miny) * sc) / 2 - miny * sc - H * 0.03;
-      pr = function (lo, la) { return [lo * K * sc + ox, -la * sc + oy]; };
-      dots = [];
-      var g = Math.max(7, W / 62);
-      for (var x = 0; x < W; x += g) {
-        for (var y = 0; y < H; y += g) {
-          var lo = (x - ox) / sc / K, la = -(y - oy) / sc;
-          if (inPoly(lo, la, ES) || inPoly(lo, la, BAL)) { dots.push({ x: x, y: y, r: g * 0.2 }); }
-        }
-      }
-      SEDES.forEach(function (s) { var p = pr(s.lo, s.la); s.px = p[0]; s.py = p[1]; });
-    } });
-    document.querySelectorAll('.sd-l li[data-sede]').forEach(function (li) {
-      var k = li.getAttribute('data-sede');
-      li.addEventListener('mouseenter', function () { hot = k; li.classList.add('on'); });
-      li.addEventListener('mouseleave', function () { hot = null; li.classList.remove('on'); });
-    });
-  }
-
-  // ---------- Boletín: constelación lenta ----------
-  var red = document.getElementById('red');
-  if (red) {
-    var N = [];
-    stage(red, function (ctx, W, H, dt) {
-      ctx.clearRect(0, 0, W, H);
-      N.forEach(function (n) { n.x += n.vx * dt; n.y += n.vy * dt; if (n.x < 0 || n.x > W) { n.vx *= -1; } if (n.y < 0 || n.y > H) { n.vy *= -1; } });
-      for (var i = 0; i < N.length; i++) {
-        for (var j = i + 1; j < N.length; j++) {
-          var d = Math.hypot(N[i].x - N[j].x, N[i].y - N[j].y);
-          if (d < 150) { ctx.strokeStyle = 'rgba(206,11,165,' + (0.3 * (1 - d / 150)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke(); }
-        }
-      }
-      N.forEach(function (n) { ctx.fillStyle = n.m ? 'rgba(29,20,27,.55)' : 'rgba(206,11,165,.75)'; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.28); ctx.fill(); });
-    }, { resize: function (W, H) {
-      N = [];
-      var n = Math.round(W * H / 16000);
-      for (var i = 0; i < n; i++) {
-        // más densa a la derecha, para no competir con el titular
-        var x = W * (0.35 + 0.65 * Math.pow(Math.random(), 0.7));
-        N.push({ x: x, y: Math.random() * H, vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.5) * 14, r: Math.random() < 0.15 ? 2.2 : 1.4, m: Math.random() < 0.12 });
-      }
-    } });
   }
 })();

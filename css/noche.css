@@ -34,7 +34,7 @@ a:hover{color:var(--mag)}
 .ph-media,.ph-img{background:var(--bg2);border-color:rgba(248,241,246,.1)}
 .ph-media::after{background:linear-gradient(180deg,rgba(13,10,13,0) 55%,rgba(13,10,13,.5))}
 .crumb,.crumb a{color:var(--mag)}
-.h1 em,.h2 em,.hx-h em,.nl-h em,.mi-txt em,.manifest em,.orbit .core b em,.hp-h em{color:var(--mag)}
+.h1 em,.h2 em,.hx-h em,.mi-txt em,.manifest em,.orbit .core b em,.hp-h em{color:var(--mag)}
 .hx-lead,.hx-eb{color:var(--soft)}
 .hx-cap{background:rgba(13,10,13,.66);border-color:rgba(248,241,246,.12)}
 .hx-cap.ok i{background:var(--hi2);box-shadow:0 0 0 4px rgba(196,242,29,.2)}
@@ -50,10 +50,10 @@ a:hover{color:var(--mag)}
 .sec.mag{background:var(--magsolid)}
 .mag .eb,.mag .eb::before{color:#fff}
 .eb{color:var(--soft)}
-.eb::before,.dark .eb::before,.ph .eb::before,.nl .eb::before{background:var(--mag);box-shadow:0 0 0 3px rgba(240,98,210,.18)}
+.eb::before,.dark .eb::before,.ph .eb::before{background:var(--mag);box-shadow:0 0 0 3px rgba(240,98,210,.18)}
 .dark .eb,.tex .eb{color:var(--soft)}
-.h2,.row-l h3,.card h3,.mi-txt,.mi-pil h3,.st-n,.club-p b,.sd-l h3{color:var(--ink)}
-.p,.card p,.row-l p,:is(.faq,.acord) details p,.stat span,.mi-pil p:last-child,.mi-pil .n,.st-l,.club-p span,.sd-l p,.hm-prog .pc p,.hm-news time,.mi-side p:last-child,.orbit .core span{color:var(--soft)}
+.h2,.row-l h3,.card h3,.mi-txt,.st-n,.club-p b,.sd-l h3{color:var(--ink)}
+.p,.card p,.row-l p,:is(.faq,.acord) details p,.stat span,.st-l,.club-p span,.sd-l p,.hm-prog .pc p,.hm-news time,.mi-side p:last-child,.orbit .core span{color:var(--soft)}
 .num,.dark .num,.tex .num,.sec.tex .num{color:var(--mag)}
 .todo{color:var(--mag);background:rgba(240,98,210,.1)}
 
@@ -93,9 +93,7 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .orbit .nd:hover i,.orbit .nd:focus-visible i,.orbit .nd.on i{background:var(--mag);box-shadow:0 0 0 8px rgba(240,98,210,.18)}
 
 /* Home */
-.mi-bg{opacity:.35;filter:blur(28px) saturate(.6)}
-.mi-bg::after{background:linear-gradient(225deg,rgba(206,11,165,.32) 0%,rgba(13,10,13,.9) 32%,rgba(13,10,13,.9) 66%,rgba(196,242,29,.1) 100%)}
-.mi-pil,.mi-pil>div,.mi-pil>div+div,.club-l,.club-l li,.st,.st-g>div,.sd-l,.sd-l li{border-color:var(--line)}
+.club-l,.club-l li,.st,.st-g>div,.sd-l,.sd-l li{border-color:var(--line)}
 .club-l li{color:var(--ink)}
 .st{background:var(--bg)}
 .st-n sup,.sd-l .n{color:var(--mag)}
@@ -108,8 +106,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .hm-prog .pc,.hm-news .nc,.pc-go,.sd-l a{color:var(--ink)}
 .hm-news .nc img{background:var(--surface)}
 .sd-map{background:radial-gradient(60% 60% at 50% 50%,rgba(206,11,165,.18),rgba(0,0,0,0) 70%),var(--foot);border:1px solid rgba(248,241,246,.06)}
-.nl{background:var(--bg2)}
-.nl-f input{background:rgba(248,241,246,.05);border-color:rgba(248,241,246,.2)}
 .mq-badge{background:var(--surface);color:var(--mag)}
 
 /* Pie */
@@ -135,36 +131,26 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .row-l:hover .ar{color:var(--magsolid)}
 
 /* Secciones claras: se invierten las variables y todo lo de dentro cambia solo */
-.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes{
+.sec.white,.home .hm-need,.home .club-mini,.home .hm-news{
   --ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.68);--dim:rgba(29,20,27,.5);--line:rgba(29,20,27,.12);
   --mag:#CE0BA5;--lime:#CE0BA5;--surface:#FFFFFF;
   background:#F6F0F4 !important;color:#1D141B;color-scheme:light}
 .home .hm-news,.home .club-mini{background:#EFE6EC !important}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .eb{color:var(--magdeep)}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .card{background:#fff;border-color:rgba(29,20,27,.08)}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .chip.on,:is(.sec.white) .chip[aria-pressed="true"]{background:#1D141B;color:#fff}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .form :is(input,select,textarea),.sec.white .radios span{background:#fff;border-color:rgba(29,20,27,.16);color:#1D141B}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) :is(.h2 em,.mi-txt em,.manifest em,.cm-t em){color:var(--magsolid)}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) :is(.sd-l .n,.cm-eb,.num,.st-n sup){color:var(--magdeep)}
-.home .mi-bg{opacity:.5;filter:blur(28px) saturate(.7)}
-.home .mi-bg::after{background:linear-gradient(225deg,rgba(242,194,233,.85) 0%,rgba(246,240,244,.9) 30%,rgba(246,240,244,.9) 67%,rgba(206,11,165,.28) 100%)}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) .eb{color:var(--magdeep)}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) .card{background:#fff;border-color:rgba(29,20,27,.08)}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) .chip.on,:is(.sec.white) .chip[aria-pressed="true"]{background:#1D141B;color:#fff}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) .form :is(input,select,textarea),.sec.white .radios span{background:#fff;border-color:rgba(29,20,27,.16);color:#1D141B}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) :is(.h2 em,.mi-txt em,.manifest em,.cm-t em){color:var(--magsolid)}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) :is(.sd-l .n,.cm-eb,.num,.st-n sup){color:var(--magdeep)}
 .home .cm:hover{background:#1D141B;color:#F8F1F6}
 .home .cm:hover :is(.cm-t,.cm-p b){color:#F8F1F6}
 .home .cm:hover .cm-p{color:rgba(248,241,246,.7)}
 .home .hm-news .tg{background:rgba(29,20,27,.72);color:#fff}
 
-/* Sección magenta: el boletín, como el bloque «Colabora» de Conecta+ */
-.home .nl{background:var(--magsolid)}
-.home .nl .eb{color:#fff}.home .nl .eb::before{background:#C4F21D;box-shadow:0 0 0 3px rgba(196,242,29,.3)}
-.home .nl-h em{color:#C4F21D}
-.home .nl-f{border-top-color:rgba(255,255,255,.25)}
-.home .nl-f label,.home .nl-f p{color:rgba(255,255,255,.85)}
-.home .nl-f input{background:rgba(13,10,13,.18);border-color:rgba(255,255,255,.35);color:#fff}
-.home .nl-f input::placeholder{color:rgba(255,255,255,.7)}
 .sec.mag{background:var(--magsolid)}
 
-/* Más fondos para contrastar secciones: foto en duotono, ciruela con rejilla y malla de luz (Sergi Pique - 2026-11-23) */
-.home .st,.home .hm-prog,.home #entidades,.sec.tex,.sec.dark{position:relative;isolation:isolate;overflow:hidden}
+/* Más fondos para contrastar secciones: foto en duotono y ciruela con rejilla (Sergi Pique - 2026-11-23) */
+.home .st,.home .hm-prog,.sec.tex,.sec.dark{position:relative;isolation:isolate;overflow:hidden}
 
 /* 1 · Foto en duotono magenta: cifras de la home y bloques .dark de las páginas */
 .home .st,.sec.dark{background:#0D0A0D !important}
@@ -179,20 +165,13 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .home .hm-prog::before,.sec.tex::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(242,194,233,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,194,233,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 70%);opacity:1;animation:none}
 .sec.tex::after{display:none}
 
-/* 3 · Malla de luz que se mueve despacio: con quién trabajamos */
-.home #entidades{background:#0D0A0D !important}
-.home #entidades::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(30% 35% at 25% 30%,rgba(206,11,165,.38),transparent 70%),radial-gradient(25% 30% at 78% 70%,rgba(196,242,29,.12),transparent 70%),radial-gradient(35% 40% at 70% 20%,rgba(165,8,138,.3),transparent 70%);filter:blur(30px);animation:malla 24s ease-in-out infinite alternate}
-@keyframes malla{to{transform:translate3d(4%,-3%,0) rotate(6deg) scale(1.05)}}
-.home #entidades .orbit .core{background:rgba(33,24,33,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-@media (prefers-reduced-motion:reduce){.home #entidades::before{animation:none}}
 
 /* Color secundario claro: hueso cálido y gris piedra para alternar (Sergi Pique - 2026-11-23) */
 :root{--hueso:#EEEAE2;--piedra:#E2DED6}
-.sec.white,.home .mi,.home .hm-need,.home .hm-sedes{background:var(--hueso) !important}
+.sec.white,.home .hm-need{background:var(--hueso) !important}
 .home .hm-news,.home .club-mini{background:var(--piedra) !important}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes){--line:rgba(29,20,27,.14);--soft:rgba(29,20,27,.7)}
-.home .mi-bg::after{background:linear-gradient(225deg,rgba(242,194,233,.55) 0%,rgba(238,234,226,.92) 30%,rgba(238,234,226,.92) 67%,rgba(206,11,165,.18) 100%)}
-:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .card,.home .cm{background:#F7F4EE}
+:is(.sec.white,.hm-need,.club-mini,.hm-news){--line:rgba(29,20,27,.14);--soft:rgba(29,20,27,.7)}
+:is(.sec.white,.hm-need,.club-mini,.hm-news) .card,.home .cm{background:#F7F4EE}
 
 /* Pie: tarjeta en blanco con letra negra para dar contraste sobre el circuito (Sergi Pique - 2026-11-23) */
 .hp-panel{background:#FBF9F6;border-color:rgba(255,255,255,.6);color:#1D141B;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
@@ -213,13 +192,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .hp-panel :focus-visible{outline-color:#CE0BA5}
 
 /* Boletín: de magenta sólido a ciruela profundo con brillo magenta; la red se ve en magenta y lima (Sergi Pique - 2026-11-23) */
-.home .nl{background:radial-gradient(60% 80% at 85% 20%,rgba(206,11,165,.35),rgba(206,11,165,0) 70%),radial-gradient(40% 60% at 10% 100%,rgba(196,242,29,.08),rgba(0,0,0,0) 70%),linear-gradient(160deg,#2A1226 0%,#1A0C18 60%,#120A11 100%)}
-.home .nl .eb{color:var(--magpale)}.home .nl .eb::before{background:var(--magsolid);box-shadow:0 0 0 3px rgba(206,11,165,.3)}
-.home .nl-h em{color:#F062D2}
-.home .nl-f{border-top-color:rgba(248,241,246,.16)}
-.home .nl-f label,.home .nl-f p{color:rgba(248,241,246,.72)}
-.home .nl-f input{background:rgba(248,241,246,.06);border-color:rgba(248,241,246,.22);color:#fff}
-.home .nl-f input::placeholder{color:rgba(248,241,246,.5)}
 
 /* Órbita animada: anillos que giran, núcleo que late, pulsos por las líneas y recorrido automático (Sergi Pique - 2026-11-23) */
 .orbit .orb-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -252,15 +224,6 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .mm-p::after{display:none}
 
 /* Boletín en rosa muy claro con letra negra: contrasta con el pie oscuro y con Sedes en hueso (Sergi Pique - 2026-11-24) */
-.home .nl{background:radial-gradient(60% 80% at 85% 15%,rgba(206,11,165,.16),rgba(206,11,165,0) 70%),radial-gradient(45% 60% at 8% 100%,rgba(196,242,29,.18),rgba(196,242,29,0) 70%),#F6E6F1;color:#1D141B}
-.home .nl .eb{color:#A5088A}.home .nl .eb::before{background:#CE0BA5;box-shadow:0 0 0 3px rgba(206,11,165,.2)}
-.home .nl-h{color:#1D141B}
-.home .nl-h em{color:#CE0BA5}
-.home .nl-f{border-top-color:rgba(29,20,27,.14)}
-.home .nl-f label{color:#A5088A}
-.home .nl-f p{color:rgba(29,20,27,.68)}
-.home .nl-f input{background:#fff;border-color:rgba(29,20,27,.18);color:#1D141B}
-.home .nl-f input::placeholder{color:rgba(29,20,27,.45)}
 
 /* Pie en ciruela con brillo magenta (el tono que tenía antes el boletín), con el circuito encima (Sergi Pique - 2026-11-24) */
 .hp{background:#1A0C18}

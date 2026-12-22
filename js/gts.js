@@ -3,6 +3,41 @@
   'use strict';
   var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Utilidad: canvas nítido que se pausa fuera de pantalla
+  window.gtsLienzo = function (cv, draw, opts) {
+    opts = opts || {};
+    var ctx = cv.getContext('2d'), W = 0, H = 0, raf = 0, vis = true, t0 = 0;
+    var size = function () {
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      if (opts.resize) { opts.resize(W, H); }
+    };
+    var loop = function (ts) {
+      raf = 0;
+      var dt = t0 ? Math.min(0.05, (ts - t0) / 1000) : 0.016; t0 = ts;
+      draw(ctx, W, H, dt, ts / 1000);
+      if (vis && !quiet) { raf = requestAnimationFrame(loop); }
+    };
+    var go = function () { if (!raf) { t0 = 0; raf = requestAnimationFrame(loop); } };
+    size();
+    if (quiet) { draw(ctx, W, H, 0, 0); }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) { go(); } }, { rootMargin: '80px' }).observe(cv);
+    } else { go(); }
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (quiet) { draw(ctx, W, H, 0, 0); } else { go(); } }, 150); });
+    return { size: size };
+  };
+
+  // Aviso bajo el hero (B3-03): se muestra hasta el día data-hasta, incluido, según la fecha del dispositivo
+  document.querySelectorAll('.aviso[data-hasta]').forEach(function (a) {
+    var d = new Date(), dos = function (n) { return (n < 10 ? '0' : '') + n; };
+    var hoy = d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+    a.hidden = !/^\d{4}-\d{2}-\d{2}$/.test(a.getAttribute('data-hasta')) || hoy > a.getAttribute('data-hasta');
+  });
+
   // Aparición al hacer scroll
   var rv = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window) || quiet) {

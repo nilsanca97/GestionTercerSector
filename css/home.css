@@ -27,24 +27,33 @@
 .hx-n{margin-left:4px;font-family:'JetBrains Mono',monospace;color:#9fb0a4}.hx-n b{color:var(--lime)}
 .hx-tick{position:relative;background:transparent;border-top:1px solid rgba(241,245,238,.12);border-bottom:0}
 
-/* ---------- Misión: texto que se ilumina sobre foto velada ---------- */
-.mi{position:relative;overflow:hidden;padding:clamp(80px,12vh,140px) 0 0}
-.mi-bg{position:absolute;inset:-40px;background:url(../img/fotos/conocenos.webp) center/cover;filter:blur(28px) saturate(.8);opacity:.55}
-.mi-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(225deg,rgba(232,245,176,.85) 0%,rgba(247,246,239,.88) 30%,rgba(247,246,239,.88) 67%,rgba(232,161,212,.8) 100%)}
-.mi .w{position:relative}
-.mi-top{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
-.mi-side img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin:18px 0 14px}
-.mi-side p:last-child{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
-.mi-txt{margin:0;font:300 clamp(24px,2.7vw,40px)/1.15 var(--display);letter-spacing:-.035em;color:var(--ink2)}
-.mi-txt em{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--mag)}
-.mi-txt .wd{opacity:.16;transition:opacity .35s}
-.mi-txt .wd.on{opacity:1}
-.mi-pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(70px,10vh,120px);border-top:1px solid rgba(28,62,43,.14)}
-.mi-pil>div{padding:30px 28px 70px 0;border-right:1px solid rgba(28,62,43,.14)}
-.mi-pil>div+div{padding-left:28px}.mi-pil>div:last-child{border-right:0}
-.mi-pil .n{margin:0 0 18px;font:500 12px 'Archivo Expanded',sans-serif;letter-spacing:.06em;color:var(--soft)}
-.mi-pil h3{margin:0 0 18px;font:italic 400 clamp(36px,4vw,60px)/.98 var(--accent);letter-spacing:-.02em;color:var(--ink2)}
-.mi-pil p:last-child{margin:0;max-width:300px;font-size:14.5px;line-height:1.55;color:var(--soft)}
+/* ---------- Tres bloques: columnas enlace sobre foto velada (B3-05). Cada columna entera es un enlace; la flecha se ve siempre ---------- */
+.hm-bl{position:relative;isolation:isolate;overflow:hidden;padding:0 !important}
+.hm-bl-bg{position:absolute;inset:-40px -40px 0;z-index:-1;background:url(../img/fotos/conocenos.webp) center/cover;filter:blur(28px) saturate(.7);opacity:.5;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
+.hm-bl-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(225deg,rgba(242,194,233,.55) 0%,rgba(238,234,226,.92) 30%,rgba(238,234,226,.92) 67%,rgba(206,11,165,.18) 100%)}
+.hm-pil{--sobre-acento:white;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.hm-pil>a{padding:clamp(40px,7vh,64px) 28px clamp(48px,8vh,72px);border-right:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .35s,color .35s}
+.hm-pil>a:last-child{border-right:0}
+.hm-pil .n{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;font:500 12px 'Archivo Expanded',sans-serif;letter-spacing:.06em;color:var(--soft);transition:color .35s}
+.hm-pil .ar{font-size:18px;color:var(--mag);transition:transform .5s var(--ease),color .35s}
+.hm-pil h3{margin:0 0 18px;font:italic 400 clamp(28px,3.4vw,46px)/1 var(--accent);letter-spacing:-.02em;color:inherit}
+.hm-pil p:last-child{margin:0;max-width:340px;font-size:14.5px;line-height:1.55;color:var(--soft);transition:color .35s}
+/* El resaltado se mueve: en reposo lo lleva el primer bloque (Diagnosticar); con el cursor o el foco del teclado en otro,
+   pasa a ese. En pantallas táctiles se queda siempre en el primero. */
+.hm-pil:not(:has(>a:focus-visible))>a:first-child,.hm-pil>a:focus-visible{background:var(--magsolid);color:var(--sobre-acento)}
+.hm-pil:not(:has(>a:focus-visible))>a:first-child :is(.n,.ar,p),.hm-pil>a:focus-visible :is(.n,.ar,p){color:inherit}
+.hm-pil>a:focus-visible .ar{transform:rotate(-45deg)}
+@media (hover:hover){
+  .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n){background:transparent;color:var(--ink)}
+  .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) :is(.n,p){color:var(--soft)}
+  .hm-pil:has(>a:hover)>a:not(:hover):nth-child(n) .n .ar{color:var(--mag)}
+  .hm-pil>a:hover{background:var(--magsolid);color:var(--sobre-acento)}
+  .hm-pil>a:hover :is(.n,.n .ar,p){color:inherit}
+  .hm-pil>a:hover .ar{transform:rotate(-45deg)}
+}
+@media (max-width:900px){.hm-pil>a{padding-left:20px;padding-right:20px}}
+@media (max-width:760px){.hm-pil{grid-template-columns:minmax(0,1fr);border-bottom:0;padding-top:20px}.hm-pil>a{padding:28px 20px 32px;border-right:0;border-bottom:1px solid var(--line)}.hm-pil h3{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.hm-pil>a,.hm-pil .n,.hm-pil .ar,.hm-pil p:last-child{transition:none}}
 
 /* ---------- Cifras ---------- */
 .st{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -53,6 +62,9 @@
 .st-g>div:last-child{border-right:0}
 .st-n{margin:0;font:300 clamp(52px,6.5vw,100px)/.92 var(--display);letter-spacing:-.04em;color:var(--ink2)}
 .st-n sup{font:italic 400 .32em var(--accent);color:var(--mag);vertical-align:top;margin-left:2px}
+/* Cifra sin dato todavía: el marcador ocupa el mismo alto que un número */
+.st-pdte{display:flex;align-items:center;justify-content:center;min-height:.92em}
+.st-pdte .todo{font-size:12px;line-height:1.4;letter-spacing:0;color:#fff;background:rgba(255,255,255,.16)}
 .st-l{margin:16px auto 0;max-width:220px;font-size:14px;line-height:1.45;color:var(--soft)}
 
 /* ---------- Bloques comunes ---------- */
@@ -106,34 +118,6 @@
 .pc:hover .pc-go::before,.nc:hover .pc-go::before{width:40px}
 .hm-news{background:var(--sage) !important}
 
-/* ---------- Sedes ---------- */
-.sd-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:start}
-.sd-map{position:relative;margin-top:36px;aspect-ratio:1.25;border-radius:24px;background:radial-gradient(60% 60% at 50% 50%,rgba(196,242,29,.14),rgba(0,0,0,0) 70%),#12291d;overflow:hidden}
-.sd-map canvas{position:absolute;inset:0;width:100%;height:100%}
-.sd-cap{position:absolute;left:18px;bottom:16px;margin:0;padding:7px 14px;border-radius:999px;background:rgba(241,245,238,.08);border:1px solid rgba(241,245,238,.14);font-size:12px;color:#c9d4cc}
-.sd-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.sd-l li{padding:clamp(22px,4vh,34px) 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
-.sd-l li.on{padding-left:14px}
-.sd-l .n{margin:0 0 8px;font:500 12px 'Archivo Expanded',sans-serif;letter-spacing:.06em;color:var(--mag)}
-.sd-l h3{margin:0 0 8px;font:300 clamp(24px,2.5vw,36px)/1.04 var(--display);letter-spacing:-.04em;color:var(--ink2)}
-.sd-l p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft)}
-.sd-l a{color:var(--ink2)}
-
-/* ---------- Boletín ---------- */
-.nl{position:relative;overflow:hidden;background:#1c3e2b;color:#f1f5ee;padding:clamp(90px,14vh,150px) 0}
-.nl canvas{position:absolute;inset:0;width:100%;height:100%}
-.nl .w{position:relative}
-.nl .eb{color:#c9d4cc}.nl .eb::before{background:var(--lime);box-shadow:0 0 0 3px rgba(196,242,29,.18)}
-.nl-h{margin:18px 0 0;font:300 clamp(40px,6.2vw,96px)/.92 var(--display);letter-spacing:-.045em}
-.nl-h em{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--lime)}
-.nl-f{margin-top:44px;padding-top:30px;border-top:1px solid rgba(241,245,238,.14);max-width:720px}
-.nl-f label{display:block;margin-bottom:10px;font:600 12px 'Archivo Expanded',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9d4cc}
-.nl-f div{display:flex;gap:10px;flex-wrap:wrap}
-.nl-f input{flex:1 1 260px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(241,245,238,.25);background:rgba(241,245,238,.06);color:#fff;font:400 16px 'Archivo Expanded',sans-serif}
-.nl-f input::placeholder{color:#9fb0a4}
-
-.nl-f p{margin:12px 0 0;font-size:13px;color:#aebcb2}
-
 .mq-badge{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#12261a;color:#c4f21d;font:600 13px 'Archivo Expanded',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 
 /* ---------- Responsive ---------- */
@@ -142,14 +126,10 @@
   .hx-h{font-size:min(9.4vw,70px)}
   .hx-art{min-height:340px;order:2}
   .hx-foot{grid-template-columns:minmax(0,1fr)}
-  .club-g,.sd-g{grid-template-columns:minmax(0,1fr)}
+  .club-g{grid-template-columns:minmax(0,1fr)}
   .b1{left:12px}.b2{right:12px}
 }
 @media (max-width:760px){
-  .mi-top{grid-template-columns:minmax(0,1fr)}
-  .mi-side img{width:160px}
-  .mi-pil{grid-template-columns:minmax(0,1fr)}
-  .mi-pil>div,.mi-pil>div+div{padding:26px 0 30px;border-right:0;border-bottom:1px solid rgba(28,62,43,.14)}
   .st-g{grid-template-columns:1fr 1fr}
   .st-g>div:nth-child(2){border-right:0}
   .st-g>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -172,11 +152,11 @@
 .cm:hover .ar{background:var(--mag);color:#080608;border-color:var(--mag);transform:rotate(-45deg)}
 @media (max-width:760px){.cm{grid-template-columns:minmax(0,1fr) 52px;gap:12px 16px}.cm-eb,.cm-t,.cm-p{grid-column:1}.cm .ar{grid-column:2;grid-row:1 / span 3}}
 
-/* Programas: rejilla 4×2 con foto de fondo, cabe en una pantalla (Sergi Pique - 2026-11-23) */
+/* Programas: tres programas con foto de fondo (Sergi Pique - 2026-11-23) */
 .hm-prog,.hm-news{padding-top:clamp(56px,8vh,96px);padding-bottom:clamp(56px,8vh,96px)}
 .hm-prog .hm-head,.hm-news .hm-head{margin-bottom:clamp(24px,4vh,44px)}
-.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pgc{position:relative;display:block;height:clamp(190px,calc((100svh - 420px) / 2),300px);border-radius:20px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#211821}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgc{position:relative;display:block;height:clamp(320px,52svh,440px);border-radius:20px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#211821}
 .pgc img{position:absolute;inset:0;width:100%;height:100% !important;object-fit:cover;z-index:-2;filter:saturate(.75) contrast(1.05);transform:scale(1.02);transition:transform .9s var(--ease),filter .6s}
 .pgc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,10,13,.1) 0%,rgba(13,10,13,.15) 35%,rgba(42,18,38,.92) 100%);transition:background .5s}
 .pgc:hover{color:#fff}
@@ -187,10 +167,11 @@
 .pgc-b{position:absolute;left:18px;right:18px;bottom:16px;display:block}
 .pgc h3{margin:0;font:300 clamp(17px,1.45vw,23px)/1.08 var(--display);letter-spacing:-.03em;color:#fff}
 .pgc p{margin:0;max-height:0;opacity:0;overflow:hidden;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.82);transition:max-height .5s var(--ease),opacity .4s,margin .4s}
-.pgc:hover p,.pgc:focus-visible p{max-height:80px;opacity:1;margin-top:8px}
-@media (hover:none){.pgc p{max-height:80px;opacity:1;margin-top:8px}}
-@media (max-width:1000px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.pgc{height:240px}}
-@media (max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}.pgc{height:220px}}
+.pgc:hover p,.pgc:focus-visible p{max-height:140px;opacity:1;margin-top:8px}
+@media (hover:none){.pgc::after{background:linear-gradient(180deg,rgba(13,10,13,.1) 0%,rgba(13,10,13,.55) 40%,rgba(13,10,13,.94) 100%)}.pgc p{max-height:140px;opacity:1;margin-top:8px}}
+.hm-prog .pg{padding:0}
+.pgc .b-txt{margin-top:12px}
+@media (max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.pgc{height:300px}}
 
 /* Actualidad: una destacada y tres en lista (Sergi Pique - 2026-11-23) */
 .nw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);align-items:start}

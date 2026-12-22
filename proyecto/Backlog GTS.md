@@ -1,9 +1,9 @@
 # Backlog · Revisión de la maqueta de Gestión Tercer Sector
 
-Actualizado: 21/12/2026 (bloque 1b: componentes) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
+Actualizado: 22/12/2026 (bloque 3: Home) · Fuente: «Revisión de la maqueta de Gestión Tercer Sector»
 
 **Prioridad:** Alta / Media / Baja · **Esfuerzo:** S (< 1 h) · M (medio día) · L (1 día o más)
-**Estado:** Pendiente · En curso · Hecho · Bloqueado
+**Estado:** Pendiente · En curso · Hecho · Hecho, falta dato (aplicado con un marcador `[PENDIENTE: …]`) · Bloqueado
 
 ## Orden de ejecución
 1. **Bloque 0** (decisiones) arranca ya y en paralelo; no es código.
@@ -64,15 +64,15 @@ Actualizado: 21/12/2026 (bloque 1b: componentes) · Fuente: «Revisión de la ma
 
 | ID | Tarea | Prioridad | Esfuerzo | Depende de | Estado |
 |---|---|---|---|---|---|
-| B3-01 | Botones del hero: autodiagnóstico (o «Cuéntanos qué necesitas») + «Ver servicios» | Alta | S | B0-05 | Pendiente |
-| B3-02 | Reorientar la Home a «en qué ayudamos / qué problema resolvemos»; quitar lo duplicado con Conócenos y llevar al usuario hacia autodiagnóstico o contacto | Alta | L | B0-01, B0-06 | Pendiente |
-| B3-03 | Banda bajo el hero como aviso vivo (componente editable) | Media | M | B0-08 | Pendiente |
-| B3-04 | Nuevo texto de «Nuestra visión», ajustando la longitud al efecto de aparición progresiva | Alta | S | B0-01 | Pendiente |
-| B3-05 | Bloques Diagnosticar – Implantar – Acompañar: textos nuevos, clicables, uno resaltado o con hover | Alta | M | B0-06, B1-03 | Pendiente |
-| B3-06 | Contador con las cifras reales y su periodo | Alta | S | B0-02 | Pendiente |
-| B3-07 | Sección de necesidades: nuevo título; seis barras en infinitivo, en el orden de los tres bloques y enlazadas a su servicio o área | Alta | M | B0-04, B0-07 | Pendiente |
-| B3-08 | Programas 2027 en la Home: añadir CiudadanIA, retirar InnovACCIÓN, sacar Laboratorio y Asesoría | Alta | S | B0-03, B0-04 | Pendiente |
-| B3-09 | Mover la sección de sedes de la Home a Conócenos | Media | S | — | Pendiente |
+| B3-01 | Botones del hero: autodiagnóstico (o «Cuéntanos qué necesitas») + «Ver servicios» | Alta | S | B0-05 | Hecho |
+| B3-02 | Reorientar la Home a «en qué ayudamos / qué problema resolvemos»; quitar lo duplicado con Conócenos y llevar al usuario hacia autodiagnóstico o contacto | Alta | L | B0-01, B0-06 | Hecho |
+| B3-03 | Banda bajo el hero como aviso vivo (componente editable) | Media | M | B0-08 | Hecho, falta dato: texto, enlace y fecha de fin del primer aviso (carta de servicios 2027). Mientras tanto, aviso de ejemplo vencido, que no se ve |
+| B3-04 | Nuevo texto de «Nuestra visión», ajustando la longitud al efecto de aparición progresiva | Alta | S | B0-01 | Hecho (en Conócenos) |
+| B3-05 | Bloques Diagnosticar – Implantar – Acompañar: textos nuevos, clicables, uno resaltado o con hover | Alta | M | B0-06, B1-03 | Hecho |
+| B3-06 | Contador con las cifras reales y su periodo | Alta | S | B0-02 | Hecho, falta dato: las tres cifras de 2026 (B0-02) |
+| B3-07 | Sección de necesidades: nuevo título; seis barras en infinitivo, en el orden de los tres bloques y enlazadas a su servicio o área | Alta | M | B0-04, B0-07 | Hecho, falta dato: servicio de web y redes (B0-04); la barra 3 enlaza de momento al grupo Digitalización de Servicios |
+| B3-08 | Programas 2027 en la Home: añadir CiudadanIA, retirar InnovACCIÓN, sacar Laboratorio y Asesoría | Alta | S | B0-03, B0-04 | Hecho, falta dato: ficha y foto de CiudadanIA (B4-05); la tarjeta lleva de momento al boletín del pie |
+| B3-09 | Mover la sección de sedes de la Home a Conócenos | Media | S | — | Hecho |
 
 ## Bloque 4 · Plantillas de ficha
 
@@ -92,7 +92,7 @@ Actualizado: 21/12/2026 (bloque 1b: componentes) · Fuente: «Revisión de la ma
 | B5-02 | «Quién sostiene lo social»: cuadrar la introducción con las tarjetas (asociaciones), añadir economía social, acordeón en móvil, enlazar Administraciones con Asesorías municipales | Conócenos | Media | M | B1-10 | Pendiente |
 | B5-03 | Concretar a qué necesidades respondemos para economía social y tercer sector | Conócenos | Media | S | — | Pendiente |
 | B5-04 | Direcciones: enlace a mapa en cada sede; comprobar que «Abierto ahora» respeta el horario del viernes | Conócenos / Contacta | Media | S | B3-09 | Pendiente |
-| B5-05 | Integrar las sedes que llegan desde la Home | Conócenos | Media | S | B3-09 | Pendiente |
+| B5-05 | Integrar las sedes que llegan desde la Home | Conócenos | Media | S | B3-09 | Hecho |
 | B5-06 | «Cómo trabajamos»: botón en los filtros de Servicios o sección en Conócenos | Servicios | Media | S | B0-09 | Pendiente |
 | B5-07 | Recursos: valorar quitar la primera sección (duplica la botonera) | Recursos | Media | S | — | Pendiente |
 | B5-08 | Recursos: hover de imágenes del blog con el patrón común | Recursos | Baja | S | B1-03 | Pendiente |
@@ -108,7 +108,7 @@ Actualizado: 21/12/2026 (bloque 1b: componentes) · Fuente: «Revisión de la ma
 | WP-03 | Pasar los componentes del sistema de diseño a bloques o patrones | Pendiente |
 | WP-04 | Plan de migración de contenidos y redirecciones desde las URL actuales | Pendiente |
 | WP-05 | Deuda de la maqueta: `parciales/cabecera.html` y `parciales/pie.html` pasan a las plantillas header y footer del tema; los enlaces del menú y de los desplegables, hoy escritos a mano, salen de los menús de WordPress y del listado de Servicios y Programas | Pendiente |
-| WP-06 | Deuda de la maqueta: en móvil, el acordeón de la órbita de tipos de entidad (Home y Conócenos) lo crea `js/gts.js` a partir de los `data-d` de la órbita; en WordPress se pinta en la plantilla con los mismos campos. La versión `?v=` de CSS y JS la pone `parciales.py`; en WordPress, `wp_enqueue_style` / `wp_enqueue_script` | Pendiente |
+| WP-06 | Deuda de la maqueta: en móvil, el acordeón de la órbita de tipos de entidad (Conócenos) lo crea `js/gts.js` a partir de los `data-d` de la órbita; en WordPress se pinta en la plantilla con los mismos campos. La versión `?v=` de CSS y JS la pone `parciales.py`; en WordPress, `wp_enqueue_style` / `wp_enqueue_script` | Pendiente |
 
 ---
 
@@ -149,3 +149,12 @@ Actualizado: 21/12/2026 (bloque 1b: componentes) · Fuente: «Revisión de la ma
 | 21/12/2026 | Etiqueta `.etq` con variantes Gratuito, Inscripciones abiertas, 2027 y Finalizado (y neutra). Aplicada: Laboratorio Digital y Asesoría Digital → Gratuito; DigitalizaciONG y Sherpas Digitales → 2027; Espacio Ágil y Puerto Cero → Finalizado (en Programas, Home, carril y hero de cada ficha). «Inscripciones abiertas» se pondrá cuando haya convocatoria de Sherpas [PENDIENTE: fecha] | B1-09, B4-04, B5-01 |
 | 21/12/2026 | Nada importante depende del hover: texto corto visible en táctil; texto largo en acordeón `.acord` (el mismo de las preguntas frecuentes). La órbita de tipos de entidad pasa a acordeón en móvil; los textos «pasa el cursor» llevan versión táctil (`data-tactil`). «Entidades educativas y sociales» no tiene descripción en la órbita [PENDIENTE: texto] | B1-10, B5-02 |
 | 21/12/2026 | `css/modos.css` se regenera con `tools/paletas.mjs` en cada bloque que toque el CSS (también lee `componentes.css`). «Volver arriba» queda fuera del generador para verse igual en todas las paletas | Todo |
+| 22/12/2026 | Estructura de la Home: hero, aviso, Diagnosticar–Implantar–Acompañar, «Empieza por lo que te preocupa», programas 2027, cifras, cierre «Cuéntanos qué necesitas» y actualidad. Las cifras bajan para no cortar el paso a las necesidades. Se eliminan por duplicadas la sección «Cerca de quien sostiene lo social» (está en Conócenos) y el boletín (está en el pie) | B3-02 |
+| 22/12/2026 | «Nuestra visión» pasa de la Home a Conócenos, detrás de «Quiénes somos», con el texto aprobado y la aparición progresiva; Conócenos abre con «Somos tercer sector trabajando para el tercer sector». Las sedes, con mapa, cierran Conócenos. Las dos secciones tienen su botón en la botonera y en la barra fija | B3-04, B3-09, B5-05 |
+| 22/12/2026 | Cierre de la Home: «Haz tu autodiagnóstico» como botón principal y «Contacta» como secundario; reutiliza la banda de acento de Servicios | B3-02 |
+| 22/12/2026 | Componente «Aviso»: `parciales/aviso.html`, con texto, enlace y `data-hasta` (último día en que se ve, incluido); lo muestra `js/gts.js`. | B3-03 |
+| 22/12/2026 | CiudadanIA tendrá ficha propia, que se hace en otra conversación a partir del documento del programa. Al publicarla: cambiar el enlace y la foto de la tarjeta de la Home y añadirla al menú y a Programas | B3-08, B4-05 |
+| 22/12/2026 | En pantallas táctiles, las tarjetas con foto llevan un velo más oscuro bajo la descripción para que se lea | B1-10 |
+| 22/12/2026 | Los tres bloques Diagnosticar, Implantar y Acompañar recuperan el aspecto original de la maqueta (columnas con líneas sobre foto velada y título grande en cursiva), con la columna entera como enlace y flecha siempre visible. El resaltado se mueve: Diagnosticar va con fondo de acento y, al pasar el cursor o el foco del teclado por otro bloque, el color pasa a ese; en móvil y tableta se queda siempre en Diagnosticar | B3-05 |
+| 22/12/2026 | Actualidad de la Home: las tres últimas entradas del blog, con la imagen guardada en `img/fotos/actualidad-*.webp`. En WordPress salen solas de las últimas entradas, con su imagen destacada | B3-02, WP-03 |
+| 22/12/2026 | Texto junto a «Empieza por lo que te preocupa»: «No hace falta saber cómo se llama el servicio. Cuéntanos qué os quita tiempo y os llevamos al sitio.» | B3-07 |
