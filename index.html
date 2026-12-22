@@ -12,15 +12,15 @@
 <script>(function(d){var ok={gts:1,bosque:1,verde:1,papel:1,lima:1,magenta:1},p=null;try{var q=new URLSearchParams(location.search).get("paleta");if(q==="auto"){localStorage.removeItem("gts-paleta")}else if(ok[q]){p=q;localStorage.setItem("gts-paleta",q)}else{p=localStorage.getItem("gts-paleta")}}catch(e){}if(!ok[p]){d.setAttribute("data-modo","auto");p=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"papel":"gts"}d.setAttribute("data-paleta",p)})(document.documentElement)</script>
 <!-- /parcial:modo-inicial -->
 <link rel="stylesheet" href="css/fuentes.css?v=cb6dc1d6">
-<link rel="stylesheet" href="css/base.css?v=195697d4">
+<link rel="stylesheet" href="css/base.css?v=d65356be">
 <link rel="stylesheet" href="css/pie.css?v=281ca4e6">
 <link rel="stylesheet" href="css/menu.css?v=f561dd22">
-<link rel="stylesheet" href="css/home.css?v=c968ec3f">
-<link rel="stylesheet" href="css/noche.css?v=66214a84">
-<link rel="stylesheet" href="css/componentes.css?v=409de2fe">
+<link rel="stylesheet" href="css/home.css?v=f365ba52">
+<link rel="stylesheet" href="css/noche.css?v=5506bd25">
+<link rel="stylesheet" href="css/componentes.css?v=cd79c71b">
 <link rel="stylesheet" href="css/buscar.css?v=3fef41ba">
-<link rel="stylesheet" href="css/modos.css?v=dffc2d0f">
-<link rel="stylesheet" href="css/modos-ajustes.css?v=ce91b08d">
+<link rel="stylesheet" href="css/modos.css?v=9e1a50cb">
+<link rel="stylesheet" href="css/modos-ajustes.css?v=744bede9">
 </head>
 <body class="home">
 <div class="cx-lamas" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><span class="lm-logo"><img class="lm-cx" src="img/conecta-logo.svg" alt=""><i class="lm-sep"></i><b class="lm-gts">gestión<span>tercer</span>sector</b></span></div>
@@ -50,59 +50,63 @@
 <h1 class="hx-h"><span class="ln"><span>Hacemos fácil</span></span> <span class="ln"><span>la gestión y</span></span> <span class="ln"><span><em>lo digital.</em></span></span></h1>
 <div class="hx-foot">
 <p class="hx-lead">Para quienes hacen lo social. Cuidamos la tecnología y la gestión de entidades y empresas del tercer sector, para que su tiempo vuelva a las personas.</p>
-<div class="hx-acts"><a class="btn b-lima" href="presupuesto.html">Pide presupuesto <span aria-hidden="true">→</span></a><a class="b-txt hx-link" href="servicios.html">Ver servicios <span aria-hidden="true">→</span></a></div>
+<div class="hx-acts"><a class="btn b-lima" href="servicio-autodiagnostico-digital.html">Haz tu autodiagnóstico <span aria-hidden="true">→</span></a> <a class="b-txt hx-link" href="servicios.html">Ver servicios <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
 <div class="hx-art">
 <canvas id="chip" aria-hidden="true"></canvas>
-<a class="hx-cap" href="servicios.html"><i aria-hidden="true"></i><b data-chip="n">Gestión Tercer Sector</b><span data-chip="d">Gestión y digitalización para entidades</span><span class="hx-go" aria-hidden="true">→</span></a>
+<a class="hx-cap" href="servicios.html"><i aria-hidden="true"></i><b data-chip="n">Gestión Tercer Sector</b> <span data-chip="d">Gestión y digitalización para entidades</span> <span class="hx-go" aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
 <main id="main">
-<section class="mi" id="mision">
-<div class="mi-bg" aria-hidden="true"></div>
-<div class="w mi-top">
-<aside class="mi-side rv"><p class="eb">Nuestra misión</p><img src="img/fotos/svc-formacion.webp" alt="Sesión de formación con el equipo de una entidad" width="600" height="760" loading="lazy"><p>Gestión Tercer Sector es el portal de Fundación Conecta+ para entidades del tercer sector y la economía social.</p></aside>
-<p class="manifest mi-txt">Somos una entidad y solo trabajamos con <em>entidades.</em> Sabemos lo que cuesta cuadrar una nómina, justificar una subvención o tener la web al día con un equipo pequeño. Por eso nos ocupamos de la gestión y de lo digital, para que vuestro tiempo vuelva a las <em>personas.</em></p>
+<!-- parcial:aviso -->
+<!-- Aviso (B3-03): banda bajo el hero con un texto, un enlace y una fecha de fin. Se edita solo aquí, en parciales/aviso.html:
+     data-hasta = último día en que se ve (AAAA-MM-DD, incluido). Pasada la fecha, o sin JavaScript, la banda no se muestra (js/gts.js).
+     Ahora lleva un aviso de ejemplo con la fecha vencida. En WordPress, un formulario de tres campos: texto, enlace y fecha. -->
+<aside class="aviso" data-hasta="2026-12-01" aria-label="Aviso" hidden><div class="w"><p>Nueva carta de servicios 2027: todo lo que hacemos por tu entidad, en un documento.</p> <a class="b-txt" href="servicios.html">Descárgala <span aria-hidden="true">→</span></a></div></aside>
+<!-- /parcial:aviso -->
+<section class="sec white hm-bl" id="como-ayudamos"><div class="w">
+<h2 class="sr">Cómo os ayudamos: diagnosticar, implantar y acompañar</h2>
+<div class="g3">
+<a class="card fondo-acento rv" href="servicio-autodiagnostico-digital.html"><span class="go" aria-hidden="true">→</span> <p class="eb">01</p> <h3>Diagnosticar</h3> <p>Vemos dónde está vuestra entidad y por dónde empezar: autodiagnóstico digital gratuito y una primera conversación sin compromiso.</p></a>
+<a class="card rv" href="servicios.html"><span class="go" aria-hidden="true">→</span> <p class="eb">02</p> <h3>Implantar</h3> <p>Ponemos en marcha lo que hace falta: equipos y correo, web, gestión laboral, jurídica y económica, y ayudas como el Kit Digital.</p></a>
+<a class="card rv" href="contacta.html"><span class="go" aria-hidden="true">→</span> <p class="eb">03</p> <h3>Acompañar</h3> <p>Seguimos a vuestro lado: soporte cuando algo falla, formación para el equipo y personas de referencia que conocen el sector.</p></a>
 </div>
-<div class="w mi-pil">
-<div class="rv"><p class="n">01 — Gestionar</p><h3>Gestionar</h3><p>Jurídico, laboral, económico y seguros: el papeleo de la entidad, en orden y a tiempo.</p></div>
-<div class="rv"><p class="n">02 — Digitalizar</p><h3>Digitalizar</h3><p>Equipos, web, ciberseguridad e IA con criterio, al ritmo que la entidad puede asumir.</p></div>
-<div class="rv"><p class="n">03 — Acompañar</p><h3>Acompañar</h3><p>Ayudas como el Kit Digital, formación y un equipo de referencia que conoce el sector.</p></div>
-</div>
-</section>
-<section class="st" aria-label="Cifras"><div class="st-g"><div class="rv"><p class="st-n"><span data-count="30">30</span><sup>+</sup></p><p class="st-l">años trabajando con entidades del tercer sector</p></div><div class="rv"><p class="st-n"><span data-count="1000">1.000</span><sup>+</sup></p><p class="st-l">entidades socias en el Club Gestión</p></div><div class="rv"><p class="st-n"><span data-count="4">4</span></p><p class="st-l">sedes: Andalucía, Cataluña, Galicia y Madrid</p></div><div class="rv"><p class="st-n"><span data-count="8">8</span></p><p class="st-l">aplicaciones de gestión incluidas para socias</p></div></div></section>
+</div></section>
 <section class="sec hm-need" id="servicios"><div class="w">
-<div class="hm-head rv"><div><p class="eb">Qué necesita tu entidad</p><h2 class="h2">Seis necesidades,<br><em>un solo equipo.</em></h2></div><p class="p">No hace falta saber cómo se llama el servicio. Elige lo que os preocupa y os llevamos al sitio.</p></div>
-<div class="rows"><a class="row-l" href="servicio-transformacion-digital.html"><span class="n">01</span><h3>Digitalizar la entidad</h3><p>Plan digital, web, nube y ciberseguridad adaptados a vuestro tamaño.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-soporte-informatico.html"><span class="n">02</span><h3>Que los ordenadores funcionen</h3><p>Soporte informático, equipos y aplicaciones de gestión que no fallan.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-kit-digital.html"><span class="n">03</span><h3>Conseguir ayudas</h3><p>Kit Digital y Kit Consulting: te ayudamos a pedirlos y a aprovecharlos.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-autodiagnostico-digital.html"><span class="n">04</span><h3>Saber vuestro nivel digital</h3><p>Autodiagnóstico gratuito de madurez digital con recomendaciones.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-gestion-integral.html"><span class="n">05</span><h3>Papeleo, contratos y cuentas</h3><p>Asesoría jurídica, laboral, económica y fiscal para entidades.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-formacion.html"><span class="n">06</span><h3>Formar al equipo</h3><p>Formación para equipos y juntas, igualdad y metodologías ágiles.</p><span class="ar" aria-hidden="true">→</span></a></div>
+<div class="hm-head rv"><div><p class="eb">Qué necesita tu entidad</p> <h2 class="h2">Empieza por <br><em>lo que te preocupa.</em></h2></div> <p class="p">No hace falta saber cómo se llama el servicio. Elige lo que os preocupa y os llevamos al sitio.</p></div>
+<div class="rows">
+<a class="row-l" href="servicio-soporte-informatico.html"><span class="n">01</span> <h3>Tener equipos, red y correo funcionando</h3> <p>Soporte informático, equipos y aplicaciones de gestión que no fallan.</p> <span class="ar" aria-hidden="true">→</span></a>
+<a class="row-l" href="servicio-transformacion-digital.html"><span class="n">02</span> <h3>Planificar vuestra transformación digital</h3> <p>Plan digital, web, nube y ciberseguridad adaptados a vuestro tamaño.</p> <span class="ar" aria-hidden="true">→</span></a>
+<a class="row-l" href="servicios.html#digitalizacion"><span class="n">03</span> <h3>Tener la web y las redes al día</h3> <p><span class="todo">[PENDIENTE: servicio web y redes, B0-04]</span></p> <span class="ar" aria-hidden="true">→</span></a>
+<a class="row-l" href="servicios.html#gestion"><span class="n">04</span> <h3>Llevar al día lo laboral, jurídico y económico</h3> <p>Asesoría jurídica, laboral, económica y fiscal para entidades.</p> <span class="ar" aria-hidden="true">→</span></a>
+<a class="row-l" href="servicios.html#ayudas"><span class="n">05</span> <h3>Conseguir ayudas para digitalizaros</h3> <p>Kit Digital y Kit Consulting: os ayudamos a pedirlos y a aprovecharlos.</p> <span class="ar" aria-hidden="true">→</span></a>
+<a class="row-l" href="servicio-formacion.html"><span class="n">06</span> <h3>Formar al equipo</h3> <p>Formación para equipos y juntas, igualdad y metodologías ágiles.</p> <span class="ar" aria-hidden="true">→</span></a>
+</div>
 <div class="hm-more"><a class="btn b-lin" href="servicios.html">Ver todos los servicios <span aria-hidden="true">→</span></a></div>
 </div></section>
 <section class="sec hm-prog" id="programas"><div class="w">
-<div class="hm-head rv"><div><p class="eb">Programas</p><h2 class="h2">Lo que estamos<br><em>moviendo.</em></h2></div><p class="p">Programas propios y financiados para que la digitalización llegue a todas las entidades. Conócelos todos en una sola página.</p></div>
-<div class="pg rv"><a class="pgc" href="programas.html#laboratorio-digital"><img src="img/fotos/prog-lab.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">01</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><span class="etq-sup"><span class="etq etq-gratis">Gratuito</span></span><h3>Laboratorio Digital</h3><p>El primer Banco de Pruebas Digital gratuito para el Tercer Sector y la Economía Social.</p></span></a><a class="pgc" href="programas.html#asesoria-digital"><img src="img/fotos/prog-saad.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">02</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><span class="etq-sup"><span class="etq etq-gratis">Gratuito</span></span><h3>Asesoría Digital para Entidades</h3><p>Orientación tecnológica personalizada para las entidades del sector social.</p></span></a><a class="pgc" href="programas.html#digitalizaciong"><img src="img/fotos/prog-digitalizaciong.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">03</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><span class="etq-sup"><span class="etq etq-ano">2027</span></span><h3>DigitalizaciONG</h3><p>Diagnóstico, plan y formación para la transformación digital de cada entidad.</p></span></a><a class="pgc" href="programas.html#espacio-agil"><img src="img/fotos/prog-agil.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">04</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><span class="etq-sup"><span class="etq etq-fin">Finalizado</span></span><h3>Espacio Ágil</h3><p>Acciones formativas trimestrales de actualidad y de interés para el Tercer Sector y la Economía Social. ¡Participa!</p></span></a><a class="pgc" href="programas.html#puerto-cero"><img src="img/fotos/prog-puerto.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">05</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><span class="etq-sup"><span class="etq etq-fin">Finalizado</span></span><h3>Puerto Cero</h3><p>Innovación social y digital para entidades del tercer sector y la economía social</p></span></a><a class="pgc" href="programas.html#sherpas-digitales"><img src="img/fotos/prog-sherpas.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">06</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><span class="etq-sup"><span class="etq etq-ano">2027</span></span><h3>Sherpas Digitales</h3><p>Conectamos a personas con conocimientos digitales con entidades sociales que necesitan ayuda.</p></span></a><a class="pgc" href="programas.html#jornada-pixel"><img src="img/fotos/prog-pixel.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">07</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><h3>Jornada Pixel</h3><p>Pulso digital del Tercer Sector y la Economía Social.</p></span></a><a class="pgc" href="programas.html#informe-innovacion"><img src="img/fotos/prog-informe.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">08</span><span class="pgc-go" aria-hidden="true">→</span><span class="pgc-b"><h3>Informe de Innovación y Transformación Digital</h3><p>Innovación y Transformación Digital en el Tercer Sector y la Economía Social: Estado, retos y oportunidades</p></span></a></div>
+<div class="hm-head rv"><div><p class="eb">Programas</p> <h2 class="h2">Lo que estamos <br><em>moviendo.</em></h2></div> <p class="p">Programas propios y financiados para que la digitalización llegue a todas las entidades.</p></div>
+<div class="pg rv">
+<a class="pgc" href="programas.html#digitalizaciong"><img src="img/fotos/prog-digitalizaciong.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">01</span> <span class="pgc-go" aria-hidden="true">→</span> <span class="pgc-b"><span class="etq-sup"><span class="etq etq-ano">2027</span></span> <h3>DigitalizaciONG</h3> <p>Diagnóstico, plan y formación para la transformación digital de cada entidad.</p></span></a>
+<!-- CiudadanIA: hasta que exista su ficha (programa-ciudadania.html) lleva al formulario de boletín del pie, y usa una foto provisional -->
+<a class="pgc" href="#hp-mail"><img src="img/fotos/prog-lab.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">02</span> <span class="pgc-go" aria-hidden="true">→</span> <span class="pgc-b"><span class="etq-sup"><span class="etq etq-ano">2027</span> <span class="etq etq-gratis">Gratuito</span></span> <h3>CiudadanIA</h3> <p>CiudadanIA acompaña a las entidades del tercer sector para usar la inteligencia artificial de forma ética, segura y al servicio de las personas. Formación, laboratorio y guía práctica.</p> <span class="b-txt">Quiero que me aviséis</span></span></a>
+<a class="pgc" href="programas.html#sherpas-digitales"><img src="img/fotos/prog-sherpas.webp" alt="" width="720" height="900" loading="lazy"><span class="pgc-n">03</span> <span class="pgc-go" aria-hidden="true">→</span> <span class="pgc-b"><span class="etq-sup"><span class="etq etq-ano">2027</span></span> <h3>Sherpas Digitales</h3> <p>Conectamos a personas con conocimientos digitales con entidades sociales que necesitan ayuda.</p></span></a>
+</div>
+<div class="hm-more"><a class="btn b-lin" href="programas.html">Ver todos los programas <span aria-hidden="true">→</span></a></div>
 </div></section>
+<!-- Cifras (B3-06). Cuando llegue cada dato, cambiar
+     <p class="st-n st-pdte"><span class="todo">[PENDIENTE: cifra 2026]</span></p>  por  <p class="st-n"><span data-count="250">250</span></p>
+     El texto de debajo ya es el definitivo. -->
+<section class="st" aria-label="Cifras"><div class="st-g"><div class="rv"><p class="st-n"><span data-count="30">30</span><sup>+</sup></p> <p class="st-l">años trabajando con entidades del tercer sector</p></div>
+<div class="rv"><p class="st-n st-pdte"><span class="todo">[PENDIENTE: cifra 2026]</span></p> <p class="st-l">entidades acompañadas en su digitalización en 2026</p></div>
+<div class="rv"><p class="st-n st-pdte"><span class="todo">[PENDIENTE: cifra 2026]</span></p> <p class="st-l">personas formadas en 2026</p></div>
+<div class="rv"><p class="st-n st-pdte"><span class="todo">[PENDIENTE: cifra 2026]</span></p> <p class="st-l">autodiagnósticos realizados en 2026</p></div></div></section>
+<section class="sec mag" id="cuentanos"><div class="w head" style="margin-bottom:0"><div style="flex:1 1 520px"><p class="eb">¿No sabes por dónde empezar?</p> <h2 class="h2">Cuéntanos <br><em>qué necesitas.</em></h2></div> <div class="acts"><a class="btn b-lima" href="servicio-autodiagnostico-digital.html">Haz tu autodiagnóstico <span aria-hidden="true">→</span></a> <a class="btn b-lin" href="contacta.html#escribenos">Contacta</a></div></div></section>
 <section class="sec hm-news" id="actualidad"><div class="w">
-<div class="hm-head rv"><div><p class="eb">Actualidad</p><h2 class="h2">Lo que tu entidad<br><em>debe saber.</em></h2></div><a class="btn b-lin" href="recursos.html#actualidad">Toda la actualidad <span aria-hidden="true">→</span></a></div>
-<div class="nb-g rv"><a class="nb" href="https://gestiontercersector.org/tras-la-caida-de-outlook-que-revisar/" target="_blank" rel="noopener"><span class="nw-img"><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/caida-outlook-que-revisar-banner.webp" alt="" width="1080" height="389" loading="lazy" onerror="this.parentNode.classList.add('sin-img');this.remove()"></span><span class="nb-m"><b>Informático</b><time datetime="2026-11-20">20 nov 2026</time></span><h3>Tras la caída de Outlook: qué revisar en tu entidad</h3><span class="ar" aria-hidden="true">→</span></a><a class="nb" href="https://gestiontercersector.org/blog-google-search-console-entidad/" target="_blank" rel="noopener"><span class="nw-img"><img class="img-borde" src="https://gestiontercersector.org/wp-content/uploads/2026/11/Imagen-de-cabecera-Blog-BTS-scaled.png" alt="" width="1080" height="389" loading="lazy" onerror="this.parentNode.classList.add('sin-img');this.remove()"></span><span class="nb-m"><b>Digital e IA</b><time datetime="2026-11-12">12 nov 2026</time></span><h3>Cómo saber si tu entidad aparece en Google: Search Console</h3><span class="ar" aria-hidden="true">→</span></a><a class="nb" href="https://gestiontercersector.org/blog-vulnerabilidad-php-preguntas-mantenimiento-web/" target="_blank" rel="noopener"><span class="nw-img"><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/fallos-php-web-actualizada-banner.webp" alt="" width="1080" height="389" loading="lazy" onerror="this.parentNode.classList.add('sin-img');this.remove()"></span><span class="nb-m"><b>Ayudas</b><time datetime="2026-11-06">6 nov 2026</time></span><h3>Fallos de PHP: qué preguntar a quien mantiene vuestra web</h3><span class="ar" aria-hidden="true">→</span></a></div>
-</div></section>
-<section class="sec" id="entidades"><div class="w">
-<div class="hm-head rv"><div><p class="eb">Con quién trabajamos</p><h2 class="h2">Cerca de quien<br><em>sostiene lo social.</em></h2></div><p class="p">Asociaciones, fundaciones, federaciones, clubes y administraciones: cada una con sus obligaciones y su ritmo.</p></div>
-<div class="orbit rv"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="#d6dccd" stroke-width=".25"></circle><circle cx="50" cy="50" r="28" fill="none" stroke="#e3e8dc" stroke-width=".2" stroke-dasharray="1 1.4"></circle></svg><div class="core"><b>6 tipos de entidad, <em>un equipo.</em></b><span data-tactil="Toca cada tipo para ver qué hacemos.">Pasa el cursor por cada tipo.</span></div><button type="button" class="nd" style="left:50.0%;top:9.0%" data-d="Entidades educativas y sociales"><i aria-hidden="true"></i>Entidades educativas y sociales</button><button type="button" class="nd" style="left:85.5%;top:29.5%" data-d="Apoyamos el desarrollo de la compleja labor que desarrollan federaciones, confederaciones y plataformas y ofrecemos los mismos servicios a las entidades asociadas."><i aria-hidden="true"></i>Federaciones y Plataformas</button><button type="button" class="nd" style="left:85.5%;top:70.5%" data-d="Ofrecemos servicios de acompañamiento y gestión específicos para entidades culturales de todo tipo y adaptándonos a sus particularidades."><i aria-hidden="true"></i>Entidades culturales</button><button type="button" class="nd" style="left:50.0%;top:91.0%" data-d="Acompañamos a Fundaciones en sus obligaciones y gestiones habituales."><i aria-hidden="true"></i>Fundaciones</button><button type="button" class="nd" style="left:14.5%;top:70.5%" data-d="También apoyamos a entidades deportivas en sus necesidades de gestión y procesos administrativos."><i aria-hidden="true"></i>Clubes deportivos</button><button type="button" class="nd" style="left:14.5%;top:29.5%" data-d="Gestionamos puntos de voluntariado y servicios municipales de asesoramiento y formación a entidades, analizamos el tejido asociativo y capacitamos al personal público en gestión y competencia digital."><i aria-hidden="true"></i>Administraciones públicas</button></div>
-</div></section>
-<section class="sec hm-sedes" id="sedes"><div class="w sd-g">
-<div><div class="rv"><p class="eb">Dónde estamos</p><h2 class="h2">Cuatro sedes,<br><em>un mismo equipo.</em></h2></div>
-<div class="sd-map rv"><canvas id="mapa" data-sedes="[{&quot;k&quot;: &quot;mad&quot;, &quot;n&quot;: &quot;Madrid&quot;, &quot;lo&quot;: -3.7, &quot;la&quot;: 40.42}, {&quot;k&quot;: &quot;and&quot;, &quot;n&quot;: &quot;Málaga&quot;, &quot;lo&quot;: -4.42, &quot;la&quot;: 36.72}, {&quot;k&quot;: &quot;cat&quot;, &quot;n&quot;: &quot;El Prat de Llobregat&quot;, &quot;lo&quot;: 2.09, &quot;la&quot;: 41.33}, {&quot;k&quot;: &quot;gal&quot;, &quot;n&quot;: &quot;Vigo&quot;, &quot;lo&quot;: -8.72, &quot;la&quot;: 42.24}]" aria-hidden="true"></canvas><p class="sd-cap">Atención en remoto a entidades de toda España</p></div></div>
-<ul class="sd-l"><li data-sede="mad"><p class="n">01 — Madrid</p><h3>Madrid</h3><p>Calle Latina 21, local 10 · 28047 Madrid<br><a href="tel:+34911681686">91 168 168 6</a></p></li><li data-sede="and"><p class="n">02 — Andalucía</p><h3>Málaga</h3><p>Calle Paco Miranda, 15 · 29013 Málaga<br><a href="tel:+34951255260">951 255 260</a></p></li><li data-sede="cat"><p class="n">03 — Cataluña</p><h3>El Prat de Llobregat</h3><p>Calle Riu Anoia 42-57 · 08820 El Prat de Llobregat<br><a href="tel:+34934745546">93 474 55 46</a></p></li><li data-sede="gal"><p class="n">04 — Galicia</p><h3>Vigo</h3><p>Rúa do Areal, 138, oficina 7 · 36201 Vigo<br><a href="tel:+34986201871">986 20 18 71</a></p></li></ul>
-</div></section>
-<section class="nl" id="boletin"><canvas id="red" aria-hidden="true"></canvas><div class="w">
-<p class="eb">Boletín</p>
-<h2 class="nl-h rv">Mantén informada<br><em>a tu entidad.</em></h2>
-<form class="nl-f rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='¡Apuntada!'">
-<label for="nl-mail">Correo electrónico</label>
-<div><input id="nl-mail" type="email" autocomplete="email" placeholder="tu@entidad.org" required><button class="btn b-lima" type="submit">Suscribirme <span aria-hidden="true">→</span></button></div>
-<p>Novedades legales, ayudas y tecnología, una vez al mes. Sin spam.</p>
-</form>
+<div class="hm-head rv"><div><p class="eb">Actualidad</p> <h2 class="h2">Lo que tu entidad <br><em>debe saber.</em></h2></div> <a class="btn b-lin" href="recursos.html#actualidad">Toda la actualidad <span aria-hidden="true">→</span></a></div>
+<div class="nb-g rv"><a class="nb" href="https://gestiontercersector.org/tras-la-caida-de-outlook-que-revisar/" target="_blank" rel="noopener"><span class="nw-img"><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/caida-outlook-que-revisar-banner.webp" alt="" width="1080" height="389" loading="lazy" onerror="this.parentNode.classList.add('sin-img');this.remove()"></span> <span class="nb-m"><b>Informático</b> <time datetime="2026-11-20">20 nov 2026</time></span> <h3>Tras la caída de Outlook: qué revisar en tu entidad</h3> <span class="ar" aria-hidden="true">→</span></a> <a class="nb" href="https://gestiontercersector.org/blog-google-search-console-entidad/" target="_blank" rel="noopener"><span class="nw-img"><img class="img-borde" src="https://gestiontercersector.org/wp-content/uploads/2026/11/Imagen-de-cabecera-Blog-BTS-scaled.png" alt="" width="1080" height="389" loading="lazy" onerror="this.parentNode.classList.add('sin-img');this.remove()"></span> <span class="nb-m"><b>Digital e IA</b> <time datetime="2026-11-12">12 nov 2026</time></span> <h3>Cómo saber si tu entidad aparece en Google: Search Console</h3> <span class="ar" aria-hidden="true">→</span></a> <a class="nb" href="https://gestiontercersector.org/blog-vulnerabilidad-php-preguntas-mantenimiento-web/" target="_blank" rel="noopener"><span class="nw-img"><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/fallos-php-web-actualizada-banner.webp" alt="" width="1080" height="389" loading="lazy" onerror="this.parentNode.classList.add('sin-img');this.remove()"></span> <span class="nb-m"><b>Ayudas</b> <time datetime="2026-11-06">6 nov 2026</time></span> <h3>Fallos de PHP: qué preguntar a quien mantiene vuestra web</h3> <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 
 </main>
@@ -140,11 +144,11 @@
 <a class="subir" href="#" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <!-- /parcial:pie -->
 <a href="arquitectura.html" class="mq-badge">Maqueta · ver arquitectura</a>
-<script src="js/gts.js?v=227a1bcf"></script>
-<script src="js/indice.js?v=dc13095e" defer></script>
+<script src="js/gts.js?v=69bbbeb2"></script>
+<script src="js/indice.js?v=3e2fb060" defer></script>
 <script src="js/buscar.js?v=5c40c9b2" defer></script>
 <script src="js/menu.js?v=0ec02d7e"></script>
-<script src="js/home.js?v=b7c51830"></script>
+<script src="js/home.js?v=8157c087"></script>
 <script src="js/transicion.js?v=93a27601"></script>
 </body>
 </html>

@@ -2,11 +2,14 @@
    css/modos.css se genera con tools/paletas.mjs; aquí van las correcciones que el generador no puede deducir. */
 
 /* ---------- Oscuras (Bosque y Verde marca): en las secciones claras el acento vuelve a magenta y los botones siguen en lima ---------- */
-html[data-paleta="bosque"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),section[style*="position:sticky"],.ticker,#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p,.secnav){--magsolid:#CE0BA5;--magdeep:#A5088A;--mag:#CE0BA5;--lime:#CE0BA5}
-html[data-paleta="verde"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),section[style*="position:sticky"],.ticker,#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p,.secnav){--magsolid:#B4098F;--magdeep:#8E0874;--mag:#B4098F;--lime:#B4098F}
-html[data-paleta="bosque"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima{background:#C4F21D;color:#16281C}
-html[data-paleta="verde"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima{background:#1C3E2B;color:#C4F21D}
-html:is([data-paleta="bosque"],[data-paleta="verde"]) :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima:hover{background:#D6FF3D;color:#16281C}
+html[data-paleta="bosque"] :is(.sec.white,.home .hm-need,.home .club-mini,.home .hm-news,section:has(> #grupos),section[style*="position:sticky"],.ticker,#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p,.secnav){--magsolid:#CE0BA5;--magdeep:#A5088A;--mag:#CE0BA5;--lime:#CE0BA5}
+html[data-paleta="verde"] :is(.sec.white,.home .hm-need,.home .club-mini,.home .hm-news,section:has(> #grupos),section[style*="position:sticky"],.ticker,#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p,.secnav){--magsolid:#B4098F;--magdeep:#8E0874;--mag:#B4098F;--lime:#B4098F}
+html[data-paleta="bosque"] :is(.sec.white,.home .hm-need,.home .club-mini,.home .hm-news,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima{background:#C4F21D;color:#16281C}
+html[data-paleta="verde"] :is(.sec.white,.home .hm-need,.home .club-mini,.home .hm-news,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima{background:#1C3E2B;color:#C4F21D}
+html:is([data-paleta="bosque"],[data-paleta="verde"]) :is(.sec.white,.home .hm-need,.home .club-mini,.home .hm-news,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima:hover{background:#D6FF3D;color:#16281C}
+/* Flecha rellena de las tarjetas enlace en las secciones claras: ahí el acento es magenta, así que la flecha va en blanco (2026-12-22) */
+html:is([data-paleta="bosque"],[data-paleta="verde"]) :is(.sec.white,.home .hm-news,.pg-light,#unete,#descargas,.sec.fx-l,.sec.fx-p) :is(a.card:not(.fondo-acento):hover .go,.nb:hover .ar){color:#fff}
+@media (hover:none){html:is([data-paleta="bosque"],[data-paleta="verde"]) :is(.sec.white,.home .hm-news,.pg-light,#unete,#descargas,.sec.fx-l,.sec.fx-p) :is(a.card:not(.fondo-acento) .go,.nb .ar){color:#fff}}
 /* El magenta de la sección .mag pasa a verde y su cursiva a lima */
 html[data-paleta="bosque"] .sec.mag{background:#132519}
 html[data-paleta="verde"] .sec.mag{background:#234B34}
@@ -90,13 +93,10 @@ html[data-paleta] :is(.sv-filtros .chip[aria-pressed="true"],.secnav a.on),html[
 html[data-paleta] :is(.sv-filtros .chip,.secnav a):focus-visible{outline:2px solid #C4F21D;outline-offset:2px}
 /* Lima premium (Sergi Pique - 2026-12-07): lima chartreuse más profundo (#C9EC34), tinta oliva casi negra y magenta baya (#A3077C, contraste 5,4:1 sobre el lima).
    El lima no es plano: lleva detrás la foto de hierba (img/verde.jpg) y un degradado de lima a lima claro */
-html[data-paleta="lima"] :is(.sec.white,.hm-need,.hm-sedes,.sec.fx-l,.pg-light,#unete,#caso){background:linear-gradient(165deg,rgba(201,236,52,.92) 0%,rgba(214,241,104,.91) 45%,rgba(240,248,204,.95) 100%),url(../img/verde.jpg) center/cover fixed,#C9EC34 !important}
+html[data-paleta="lima"] :is(.sec.white,.hm-need,.sec.fx-l,.pg-light,#unete,#caso){background:linear-gradient(165deg,rgba(201,236,52,.92) 0%,rgba(214,241,104,.91) 45%,rgba(240,248,204,.95) 100%),url(../img/verde.jpg) center/cover fixed,#C9EC34 !important}
 /* La foto de hierba del equipo queda detrás del lima, y el lima se aclara hacia abajo. En el móvil la foto no va fija (iOS no lo admite) */
-@media (max-width:900px),(prefers-reduced-motion:reduce){html[data-paleta="lima"] :is(.sec.white,.hm-need,.hm-sedes,.sec.fx-l,.pg-light,#unete,#caso){background-attachment:scroll !important}}
+@media (max-width:900px),(prefers-reduced-motion:reduce){html[data-paleta="lima"] :is(.sec.white,.hm-need,.sec.fx-l,.pg-light,#unete,#caso){background-attachment:scroll !important}}
 /* Lima premium: fuera los rosas pálidos. «Con quién trabajamos» brilla en lima y oliva, y el boletín va sobre un marfil lima con un toque de baya */
-html[data-paleta="lima"] .home #entidades::before{background:radial-gradient(32% 38% at 22% 28%,rgba(201,236,52,.55),rgba(201,236,52,0) 70%),radial-gradient(28% 32% at 80% 72%,rgba(120,150,10,.22),rgba(120,150,10,0) 70%),radial-gradient(18% 22% at 70% 18%,rgba(163,7,124,.10),rgba(163,7,124,0) 70%) !important}
-html[data-paleta="lima"] .home .nl{background:radial-gradient(60% 80% at 85% 15%,rgba(201,236,52,.45),rgba(201,236,52,0) 70%),radial-gradient(45% 60% at 8% 100%,rgba(163,7,124,.08),rgba(163,7,124,0) 70%),#F4F7E6 !important}
-html[data-paleta="lima"] .home #entidades .orbit .core{box-shadow:0 0 0 18px rgba(201,236,52,.18),0 0 90px 30px rgba(201,236,52,.28) !important}
 
 /* Tarjeta de entrada de los desplegables (Servicios y Programas): en Bosque y Verde marca el generador la pasa a lima y el texto blanco no se leía (2026-12-21) */
 html:is([data-paleta="bosque"],[data-paleta="verde"]) .sv-a :is(.sv-eb,.sv-t,.sv-n,.sv-n b,.sv-all){color:#16281C}
