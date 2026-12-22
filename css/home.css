@@ -27,13 +27,22 @@
 .hx-n{margin-left:4px;font-family:'JetBrains Mono',monospace;color:#9fb0a4}.hx-n b{color:var(--lime)}
 .hx-tick{position:relative;background:transparent;border-top:1px solid rgba(241,245,238,.12);border-bottom:0}
 
-/* ---------- Tres bloques: tarjetas enlace del sistema (css/componentes.css), con Diagnosticar resaltada ---------- */
-.hm-bl .card{padding:28px}
-.hm-bl .card .eb{margin:0}
-.hm-bl .card h3{margin-top:clamp(28px,6vh,56px);font-size:clamp(24px,2.9vw,42px)}
-.hm-bl{padding-bottom:0 !important}
-@media (max-width:1000px){.hm-bl .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.hm-bl .card{padding:22px}}
-@media (max-width:760px){.hm-bl .g3{grid-template-columns:minmax(0,1fr)}.hm-bl .card h3{margin-top:28px;font-size:28px}}
+/* ---------- Tres bloques: columnas enlace sobre foto velada (B3-05). Cada columna entera es un enlace; la flecha se ve siempre ---------- */
+.hm-bl{position:relative;isolation:isolate;overflow:hidden;padding:0 !important}
+.hm-bl-bg{position:absolute;inset:-40px -40px 0;z-index:-1;background:url(../img/fotos/conocenos.webp) center/cover;filter:blur(28px) saturate(.7);opacity:.5;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
+.hm-bl-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(225deg,rgba(242,194,233,.55) 0%,rgba(238,234,226,.92) 30%,rgba(238,234,226,.92) 67%,rgba(206,11,165,.18) 100%)}
+.hm-pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.hm-pil>a{padding:clamp(40px,7vh,64px) 28px clamp(48px,8vh,72px);border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hm-pil>a:first-child{padding-left:0}.hm-pil>a:last-child{border-right:0}
+.hm-pil .n{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px;font:500 12px 'Archivo Expanded',sans-serif;letter-spacing:.06em;color:var(--soft)}
+.hm-pil .ar{font-size:18px;color:var(--mag);transition:transform .5s var(--ease)}
+.hm-pil h3{margin:0 0 18px;font:italic 400 clamp(28px,3.4vw,46px)/1 var(--accent);letter-spacing:-.02em;color:var(--ink);transition:color .3s}
+.hm-pil p:last-child{margin:0;max-width:340px;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.hm-pil>a:hover h3,.hm-pil>a:focus-visible h3{color:var(--mag)}
+.hm-pil>a:hover .ar,.hm-pil>a:focus-visible .ar{transform:rotate(-45deg)}
+@media (max-width:900px){.hm-pil>a{padding-left:20px;padding-right:20px}}
+@media (max-width:760px){.hm-pil{grid-template-columns:minmax(0,1fr);border-bottom:0}.hm-pil>a,.hm-pil>a:first-child{padding:28px 0 32px;border-right:0;border-bottom:1px solid var(--line)}.hm-pil h3{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.hm-pil .ar{transition:none}}
 
 /* ---------- Cifras ---------- */
 .st{background:var(--paper);border-bottom:1px solid var(--line)}

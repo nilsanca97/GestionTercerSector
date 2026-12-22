@@ -146,5 +146,5 @@ El HTML de la cinta está **copiado a mano en tres páginas** (dos veces cada un
 
 ## Añadidos en el bloque 3 (22/12/2026)
 
-- **Tarjeta enlace resaltada** (`a.card.fondo-acento`): tarjeta enlace con el fondo de acento y el mismo hover. Una como mucho por grupo. Se usa en «Diagnosticar» (Home).
+- **Bloques en columnas** (`.hm-pil`, Home): tres columnas enlace separadas por líneas, con número, flecha, título grande en cursiva y texto. Se usa en Diagnosticar, Implantar y Acompañar.
 - **Aviso** (`.aviso`, `parciales/aviso.html`): banda con texto, enlace y fecha de fin (`data-hasta`). Pasada la fecha no se muestra. En WordPress, tres campos de opciones y un patrón.

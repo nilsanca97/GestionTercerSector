@@ -47,15 +47,6 @@ a.card:hover{color:inherit;border-color:var(--magsolid,#CE0BA5)}
 @media (hover:none){:is(a.card .go,.pgc .pgc-go,.nb .ar){background:var(--magsolid,#CE0BA5);border-color:transparent;color:#fff;transform:rotate(-45deg)}}
 @media (prefers-reduced-motion:reduce){:is(a.card,.pgc,.rail .pc,.nb),:is(a.card,.pgc,.rail .pc,.nb):hover,:is(.pgc,.rail .pc,.nb):hover img{transform:none}}
 
-/* Tarjeta enlace resaltada: a.card.fondo-acento, una como mucho por grupo (Diagnosticar en la Home, B3-05).
-   Mismo hover; sobre el acento, la flecha se rellena de blanco. */
-a.card.fondo-acento.fondo-acento{background:var(--magsolid,#CE0BA5);border-color:transparent;color:#fff}
-a.card.fondo-acento.fondo-acento :is(h3,p,.eb){color:#fff}
-a.card.fondo-acento .eb::before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-a.card.fondo-acento .go{background:rgba(255,255,255,.2);color:#fff}
-a.card.fondo-acento:hover .go{background:#fff;color:#1D141B}
-@media (hover:none){a.card.fondo-acento .go{background:#fff;color:#1D141B}}
-
 /* ---------- 3. Etiquetas (B1-09) ----------
    .etq            Neutra, texto libre («Destacado», «Punto de partida», «Programa»). Toma el color del texto.
    .etq.etq-gratis «Gratuito»: servicios y programas sin coste para la entidad.
